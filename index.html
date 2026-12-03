@@ -1,0 +1,1618 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sprach-Tandem</title>
+<meta name="description" content="Deutsch für echte Alltagssituationen: Arzt, Schule, Amt, Bewerbung, Einkaufen und Telefon. Erklärungen auf Türkisch, Arabisch, Ukrainisch und Englisch.">
+<!--PWA-->
+<meta name="theme-color" content="#0a0e14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!--/PWA-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and encouraging
+   IDEA a chat between you and your tandem partner: each lesson is a conversation that plays like a short video
+   PICTURE the dialog stage: speech bubbles building up step by step, scene bar above
+   COLOUR Kompass Dark ground, one accent per situation (coral, gold, blue, violet, green, cyan)
+   TYPE JetBrains Mono headings + Inter text
+   LAYOUT phone: header, stage, caption, controls, info boxes; desktop: sidebar with search + main column */
+:root{--bg:#0a0e14;--panel:#111722;--panel2:#161e2b;--line:#222c3b;--ink:#e8edf5;--mute:#8c98ab;--blue:#5aa9ff;--green:#3ddc97;--gold:#ffc04d;--red:#ff6b7f;--bubA:#1a2331;--shadow:0 1px 0 rgba(255,255,255,.03) inset;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f3f5f9;--panel:#ffffff;--panel2:#f7f9fc;--line:#dde3ec;--ink:#121822;--mute:#5b6678;--blue:#1f6fd1;--green:#0d9a62;--gold:#b37800;--red:#d43a52;--bubA:#eef2f7;color-scheme:light}}
+:root[data-theme=light]{--bg:#f3f5f9;--panel:#ffffff;--panel2:#f7f9fc;--line:#dde3ec;--ink:#121822;--mute:#5b6678;--blue:#1f6fd1;--green:#0d9a62;--gold:#b37800;--red:#d43a52;--bubA:#eef2f7;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.card .k,.ltitle .k,.cap .st,.tile .ico,.scene .ico,.areahead .ico,.chips button,aside h3){filter:brightness(.72) saturate(1.2)}}
+:root[data-theme=light] :is(.card .k,.ltitle .k,.cap .st,.tile .ico,.scene .ico,.areahead .ico,.chips button,aside h3){filter:brightness(.72) saturate(1.2)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media(min-width:1000px){.wrap{grid-template-columns:290px minmax(0,1fr)}}
+aside{display:none;border-right:1px solid var(--line);background:var(--panel);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+@media(min-width:1000px){aside{display:block}}
+aside input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+aside .grp{margin-top:18px}
+aside .grp h3{font-size:13px;color:var(--mute);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+aside a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+aside a:hover,aside a.on{background:var(--panel2)}
+aside a .ok{margin-left:auto;color:var(--green);font-size:13px}
+main{padding:0 max(4vw,16px,env(safe-area-inset-left,0px)) 48px max(4vw,16px,env(safe-area-inset-right,0px));max-width:1000px;width:100%;margin:0 auto}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+header.top .brand{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ff6b7f,#ffc04d 50%,#3ddc97);display:grid;place-items:center;color:#0a0e14;font-size:13px;font-weight:800}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel);gap:2px}
+.seg button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);min-height:34px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:14px;margin:4px 0 16px;color:var(--ink);text-decoration:none}
+.hero{padding:18px 0 22px}
+.hero h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+.hero p{color:var(--mute);margin:10px 0 18px;max-width:58ch}
+.langbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.langbox span{font-size:14px;color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac,var(--green));border-radius:9px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:178px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--ac)}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--ac);opacity:.12}
+.tile .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.tile .ico svg{width:26px;height:26px}
+.tile h2{font-size:17px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.tile p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.tile .cnt{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.tile.quiz{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px}
+.tile.quiz p{flex:none}
+.tile.quiz .go{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ac);white-space:nowrap}
+.areahead{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.areahead .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);flex:none}
+.areahead .ico svg{width:32px;height:32px}
+.areahead h1{font-size:clamp(26px,5vw,38px)}
+.areahead p{margin:4px 0 0;color:var(--mute)}
+.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);position:relative}
+.card:hover{border-color:var(--ac)}
+.card .k{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ac);font-weight:700}
+.card h3{font-size:17px;margin:6px 0}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.card .ok{position:absolute;right:14px;top:14px;color:var(--green);font-weight:700}
+/* Bühne */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.scene{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ac) 10%,var(--panel))}
+.scene .ico{color:var(--ac);display:grid}
+.scene .ico svg{width:22px;height:22px}
+.scene b{font-size:14px}
+.scene small{white-space:nowrap;margin-left:auto;font-family:"JetBrains Mono",monospace;color:var(--mute);font-size:13px}
+.chat{padding:16px;display:flex;flex-direction:column;gap:10px;height:360px;overflow-y:auto;scroll-behavior:smooth}
+@media(min-width:720px){.chat{height:380px}}
+@media(min-width:1000px){header.top .brand{visibility:hidden}}
+.msg{max-width:84%;display:flex;flex-direction:column;gap:3px;animation:pop .35s ease}
+.msg .who{font-size:12px;color:var(--mute);font-weight:600}
+.msg .bub{padding:10px 14px;border-radius:18px;font-size:16px;background:var(--bubA);border:1px solid var(--line)}
+.msg.B{align-self:flex-end;text-align:right}
+.msg.B .bub{background:var(--ac);color:#0a0e14;border-color:transparent;text-align:left}
+.msg.cur .bub{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 45%,transparent)}
+.msg.old{opacity:.6}
+.typing .bub{display:flex;gap:5px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.msg,.typing i{animation:none}}
+.cap{padding:14px 16px;border-top:1px solid var(--line);background:var(--panel2);min-height:118px}
+.cap .st{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ac);font-weight:700;display:flex;align-items:center;gap:10px}
+.cap .de{font-size:18px;font-weight:600;margin:6px 0 4px}
+.cap .tr{color:var(--mute);font-size:15px}
+.say{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px;margin-left:auto;min-height:30px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.ctrl .btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:17px}
+.ctrl .btn.play{background:var(--ac);color:#0a0e14;border-color:transparent}
+.ctrl input[type=range]{flex:1 1 140px;accent-color:var(--ac);height:44px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.steps button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700}
+.steps button.on{background:var(--ac);color:#0a0e14;border-color:transparent}
+.steps button.done{border-color:var(--ac)}
+.ltitle{margin:4px 0 14px}
+.ltitle .k{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ac);font-weight:700}
+.ltitle h1{font-size:clamp(24px,4.6vw,34px);margin-top:4px}
+.boxes{display:grid;gap:12px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.boxes .wide{grid-column:1/-1}}
+.box{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:16px}
+.box h3{font-size:15px;color:var(--c);margin-bottom:10px}
+.box p{margin:0 0 6px}
+.x{color:var(--mute);font-size:15px}
+[dir=rtl]{font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;text-align:right}
+.ph{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.ph:first-of-type{border-top:0}
+.ph div{flex:1}
+.ph b{font-weight:600;display:block}
+.task .q{display:inline-block;background:var(--bubA);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:4px 0 10px}
+textarea{width:100%;font:16px/1.4 Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px dashed var(--c);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pbtn{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 18px;font-weight:700;min-height:44px}
+.gbtn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px 16px;min-height:44px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--fc) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--fc) 40%,transparent)}
+.fb b{color:var(--fc)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav a{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:14px}
+.nav a small{display:block;color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:13px}
+.nav a.r{text-align:right}
+/* Quiz */
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.qtop{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);margin-bottom:10px}
+.qcard h2{font-size:20px;margin:8px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px 14px;min-height:48px;font-size:16px}
+.opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--panel))}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+.big{font-family:"JetBrains Mono",monospace;font-size:clamp(48px,12vw,72px);font-weight:800}
+.foot{margin-top:36px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <a href="#" class="mono" style="font-weight:800;font-size:16px;padding:0 4px 14px"><span class="logo">ST</span>Sprach-Tandem</a>
+    <input id="search" type="search" placeholder="Suchen: z. B. Termin, Rezept …" aria-label="Lektionen suchen">
+    <div id="side"></div>
+  </aside>
+  <main>
+    <header class="top">
+      <a class="brand" href="#"><span class="logo">ST</span>Sprach-Tandem</a>
+      <div class="seg" id="theme" aria-label="Farbmodus">
+        <button data-t="dark" title="Dunkel">☾</button><button data-t="light" title="Hell">☀</button><button data-t="auto" title="Automatisch" aria-label="Auto"><svg width="15" height="15" viewBox="0 0 16 16" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+    <div id="view"></div>
+    <p class="foot">Sprach-Tandem · Kompass Schule · Deutsch für den Alltag. Beispiele sind erfunden.</p>
+  </main>
+</div>
+<script>
+var SPRACHE=[];
+// Bereich: Beim Arzt. Format siehe README in diesem Ordner.
+SPRACHE.push(
+{
+  id: "arzt-1", area: "arzt", title: "Anmeldung in der Praxis",
+  scene: "Empfang einer Hausarztpraxis",
+  intro: {
+    de: "Sie kommen in die Praxis. Zuerst gehen Sie zum Empfang und melden sich an.",
+    tr: "Muayenehaneye geliyorsunuz. Önce resepsiyona gidip kaydınızı yaptırırsınız.",
+    ar: "تصل إلى العيادة. أولاً تذهب إلى الاستقبال وتسجّل حضورك.",
+    uk: "Ви приходите до лікарні. Спочатку йдете на рецепцію й реєструєтеся.",
+    en: "You arrive at the practice. First you go to the reception desk and check in."
+  },
+  dialog: [
+    { who: "A", name: "Empfang", de: "Guten Morgen! Was kann ich für Sie tun?",
+      ex: { tr: "Günaydın! Sizin için ne yapabilirim?", ar: "صباح الخير! كيف يمكنني مساعدتك؟", uk: "Доброго ранку! Чим можу допомогти?", en: "Good morning! What can I do for you?" } },
+    { who: "B", name: "Sie", de: "Guten Morgen. Ich habe um 10 Uhr einen Termin bei Frau Dr. Weber.",
+      ex: { tr: "Randevunuzu ve saati söyleyin: „um 10 Uhr“ = saat 10'da.", ar: "اذكر موعدك والساعة: „um 10 Uhr“ = الساعة العاشرة.", uk: "Назвіть свій запис і час: „um 10 Uhr“ = о 10 годині.", en: "Say your appointment and the time: „um 10 Uhr“ = at 10 o'clock." } },
+    { who: "A", name: "Empfang", de: "Wie ist Ihr Name, bitte?",
+      ex: { tr: "Adınız nedir, lütfen?", ar: "ما اسمك من فضلك؟", uk: "Як Ваше ім'я, будь ласка?", en: "What is your name, please?" } },
+    { who: "B", name: "Sie", de: "Mein Name ist Yilmaz. Y – I – L – M – A – Z.",
+      ex: { tr: "Zor bir isimde harf harf söylemek (heceleme) çok yardımcı olur.", ar: "تهجئة الاسم حرفاً حرفاً تساعد كثيراً مع الأسماء الصعبة.", uk: "Якщо ім'я складне, допоможе вимовити його по літерах.", en: "Spelling your name letter by letter helps a lot." } },
+    { who: "A", name: "Empfang", de: "Danke. Haben Sie Ihre Versichertenkarte dabei?",
+      ex: { tr: "Sigorta kartınız yanınızda mı? (Sağlık sigortası kartı)", ar: "هل بطاقة التأمين الصحي معك؟", uk: "Чи маєте Ви з собою картку медичного страхування?", en: "Do you have your health insurance card with you?" } },
+    { who: "B", name: "Sie", de: "Ja, hier ist meine Karte.",
+      ex: { tr: "„Hier ist …“ = „İşte …“. Kartı verirken söylenir.", ar: "„Hier ist …“ = „تفضّل، هذا …“. تقولها وأنت تعطي البطاقة.", uk: "„Hier ist …“ = „Ось …“. Так кажуть, коли щось подають.", en: "„Hier ist …“ = „Here is …“. You say it while handing something over." } },
+    { who: "A", name: "Empfang", de: "Vielen Dank. Nehmen Sie bitte im Wartezimmer Platz.",
+      ex: { tr: "Teşekkürler. Lütfen bekleme odasında oturun.", ar: "شكراً جزيلاً. تفضّل بالجلوس في غرفة الانتظار.", uk: "Дуже дякую. Сідайте, будь ласка, у залі очікування.", en: "Thank you. Please take a seat in the waiting room." } }
+  ],
+  phrases: [
+    { de: "Ich habe einen Termin um … Uhr.", tr: "Saat …'da randevum var.", ar: "عندي موعد الساعة …", uk: "У мене запис на … годину.", en: "I have an appointment at … o'clock." },
+    { de: "Ich habe keinen Termin. Kann ich trotzdem kommen?", tr: "Randevum yok. Yine de gelebilir miyim?", ar: "ليس عندي موعد. هل يمكنني الحضور رغم ذلك؟", uk: "У мене немає запису. Чи можна все одно прийти?", en: "I don't have an appointment. Can I still come?" },
+    { de: "Hier ist meine Versichertenkarte.", tr: "İşte sigorta kartım.", ar: "هذه بطاقة تأميني الصحي.", uk: "Ось моя страхова картка.", en: "Here is my insurance card." },
+    { de: "Wie lange muss ich ungefähr warten?", tr: "Yaklaşık ne kadar beklemem gerekiyor?", ar: "كم عليّ أن أنتظر تقريباً؟", uk: "Скільки приблизно треба чекати?", en: "About how long do I have to wait?" }
+  ],
+  task: {
+    say: "Guten Tag! Haben Sie einen Termin?",
+    ask: {
+      de: "Antworten Sie: Sie haben um 9 Uhr einen Termin.",
+      tr: "Cevap verin: Saat 9'da randevunuz var.",
+      ar: "أجب: عندك موعد الساعة التاسعة.",
+      uk: "Дайте відповідь: у Вас запис на 9 годину.",
+      en: "Answer: you have an appointment at 9 o'clock."
+    },
+    model: "Ja, ich habe um 9 Uhr einen Termin.",
+    keys: [["termin"], ["9", "neun"], ["uhr"]],
+    chips: ["Ja,", "ich habe", "um 9 Uhr", "einen Termin."]
+  },
+  tip: {
+    de: "Bringen Sie immer die Versichertenkarte mit. Beim ersten Besuch im Quartal braucht die Praxis sie.",
+    tr: "Sigorta kartınızı her zaman yanınızda getirin. Her üç aylık dönemin ilk ziyaretinde muayenehane onu ister.",
+    ar: "أحضر بطاقة التأمين دائماً. العيادة تحتاجها في أول زيارة من كل ربع سنة.",
+    uk: "Завжди беріть із собою страхову картку. Під час першого візиту в кварталі вона обов'язково потрібна.",
+    en: "Always bring your insurance card. The practice needs it at your first visit each quarter."
+  }
+},
+{
+  id: "arzt-2", area: "arzt", title: "Beschwerden beschreiben",
+  scene: "Sprechzimmer in der Hausarztpraxis",
+  intro: {
+    de: "Sie sind jetzt bei der Ärztin. Sie sagen, was Ihnen wehtut, wo und seit wann.",
+    tr: "Şimdi doktorun yanındasınız. Neresinin, ne zamandan beri ağrıdığını anlatırsınız.",
+    ar: "أنت الآن عند الطبيبة. تقول ما الذي يؤلمك، وأين، ومنذ متى.",
+    uk: "Ви вже в лікарки. Ви розповідаєте, що болить, де саме й відколи.",
+    en: "You are now with the doctor. You say what hurts, where, and since when."
+  },
+  dialog: [
+    { who: "A", name: "Ärztin", de: "Guten Tag. Was führt Sie zu mir?",
+      ex: { tr: "İyi günler. Sizi bana getiren nedir?", ar: "مرحباً. ما سبب زيارتك؟", uk: "Добрий день. Що Вас до мене привело?", en: "Hello. What brings you to me?" } },
+    { who: "B", name: "Sie", de: "Ich habe seit drei Tagen starke Kopfschmerzen.",
+      ex: { tr: "„seit drei Tagen“ = üç gündür. Ne zamandan beri olduğunu „seit“ ile söyleyin.", ar: "„seit drei Tagen“ = منذ ثلاثة أيام. قل منذ متى بدأ الألم بكلمة „seit“.", uk: "„seit drei Tagen“ = уже три дні. Відколи щось болить, кажуть зі словом „seit“.", en: "„seit drei Tagen“ = for three days. Use „seit“ to say how long something has lasted." } },
+    { who: "A", name: "Ärztin", de: "Wo genau tut es weh?",
+      ex: { tr: "Tam olarak neresi ağrıyor?", ar: "أين يؤلمك بالضبط؟", uk: "Де саме болить?", en: "Where exactly does it hurt?" } },
+    { who: "B", name: "Sie", de: "Hier vorne an der Stirn. Manchmal ist mir auch schwindelig.",
+      ex: { tr: "Ağrıyan yeri gösterin: „hier“ = burası. „Mir ist schwindelig“ = başım dönüyor.", ar: "أشر إلى مكان الألم: „hier“ = هنا. „Mir ist schwindelig“ = أشعر بالدوار.", uk: "Покажіть, де болить: „hier“ = тут. „Mir ist schwindelig“ = у мене паморочиться в голові.", en: "Point to the spot: „hier“ = here. „Mir ist schwindelig“ = I feel dizzy." } },
+    { who: "A", name: "Ärztin", de: "Haben Sie auch Fieber?",
+      ex: { tr: "Ateşiniz de var mı?", ar: "هل لديك حمّى أيضاً؟", uk: "У Вас також є температура?", en: "Do you also have a fever?" } },
+    { who: "B", name: "Sie", de: "Nein, Fieber habe ich nicht. Aber ich schlafe schlecht.",
+      ex: { tr: "Önemli bir bilgiyi „aber“ (ama) ile ekleyebilirsiniz.", ar: "يمكنك إضافة معلومة مهمة بكلمة „aber“ (لكن).", uk: "Важливу деталь можна додати словом „aber“ (але).", en: "You can add important information with „aber“ (but)." } },
+    { who: "A", name: "Ärztin", de: "Gut. Ich messe jetzt Ihren Blutdruck.",
+      ex: { tr: "Peki. Şimdi tansiyonunuzu ölçeceğim.", ar: "حسناً. سأقيس ضغط دمك الآن.", uk: "Добре. Зараз я виміряю Вам тиск.", en: "All right. I'll take your blood pressure now." } }
+  ],
+  phrases: [
+    { de: "Ich habe Schmerzen im Bauch.", tr: "Karnımda ağrı var.", ar: "عندي ألم في البطن.", uk: "У мене болить живіт.", en: "I have a pain in my stomach." },
+    { de: "Es tut hier weh.", tr: "Burası ağrıyor.", ar: "يؤلمني هنا.", uk: "Ось тут болить.", en: "It hurts here." },
+    { de: "Die Schmerzen habe ich seit gestern.", tr: "Ağrılarım dünden beri var.", ar: "الألم عندي منذ أمس.", uk: "Біль у мене з учорашнього дня.", en: "I've had the pain since yesterday." },
+    { de: "Mir ist übel.", tr: "Midem bulanıyor.", ar: "أشعر بالغثيان.", uk: "Мене нудить.", en: "I feel sick." }
+  ],
+  task: {
+    say: "Was fehlt Ihnen denn?",
+    ask: {
+      de: "Sagen Sie: Sie haben seit zwei Tagen Halsschmerzen.",
+      tr: "Söyleyin: İki gündür boğazınız ağrıyor.",
+      ar: "قل: عندك ألم في الحلق منذ يومين.",
+      uk: "Скажіть: у Вас уже два дні болить горло.",
+      en: "Say: you have had a sore throat for two days."
+    },
+    model: "Ich habe seit zwei Tagen Halsschmerzen.",
+    keys: [["seit"], ["zwei", "2"], ["tag"], ["hals"], ["schmerz", "weh"]],
+    chips: ["Ich habe", "seit zwei Tagen", "Halsschmerzen."]
+  },
+  tip: {
+    de: "Schreiben Sie vor dem Termin auf: Was tut weh, seit wann, welche Medikamente nehmen Sie? So vergessen Sie nichts.",
+    tr: "Randevudan önce not alın: Neresi ağrıyor, ne zamandan beri, hangi ilaçları kullanıyorsunuz? Böylece hiçbir şeyi unutmazsınız.",
+    ar: "اكتب قبل الموعد: ما الذي يؤلمك، ومنذ متى، وما الأدوية التي تتناولها؟ هكذا لن تنسى شيئاً.",
+    uk: "Перед візитом запишіть: що болить, відколи, які ліки Ви приймаєте. Так Ви нічого не забудете.",
+    en: "Before your appointment, write down what hurts, since when, and which medicines you take. That way you won't forget anything."
+  }
+},
+{
+  id: "arzt-3", area: "arzt", title: "Diagnose und Rezept verstehen",
+  scene: "Sprechzimmer in der Hausarztpraxis",
+  intro: {
+    de: "Der Arzt erklärt, was Sie haben. Sie fragen nach, wenn Sie etwas nicht verstehen.",
+    tr: "Doktor neyiniz olduğunu açıklıyor. Bir şeyi anlamazsanız tekrar sorarsınız.",
+    ar: "يشرح الطبيب ما لديك. وتسأل إذا لم تفهم شيئاً.",
+    uk: "Лікар пояснює, що з Вами. Якщо щось незрозуміло, Ви перепитуєте.",
+    en: "The doctor explains what you have. You ask if you don't understand something."
+  },
+  dialog: [
+    { who: "A", name: "Arzt", de: "Sie haben eine Bronchitis. Das ist eine Entzündung der Bronchien.",
+      ex: { tr: "Bronşitiniz var. Bu, bronşların iltihaplanmasıdır.", ar: "عندك التهاب القصبات الهوائية.", uk: "У Вас бронхіт. Це запалення бронхів.", en: "You have bronchitis. That is an inflammation of the airways." } },
+    { who: "B", name: "Sie", de: "Entschuldigung, das habe ich nicht verstanden. Können Sie das bitte einfacher sagen?",
+      ex: { tr: "Anlamadığınızda sormak normaldir. Doktorlar bunu bekler.", ar: "من الطبيعي أن تسأل إذا لم تفهم. الأطباء يتوقعون ذلك.", uk: "Перепитувати, якщо не зрозуміли, — це нормально. Лікарі до цього звикли.", en: "It is normal to ask if you don't understand. Doctors expect it." } },
+    { who: "A", name: "Arzt", de: "Natürlich. Ihre Atemwege sind entzündet. Deshalb husten Sie so stark.",
+      ex: { tr: "Tabii. Solunum yollarınız iltihaplı. Bu yüzden bu kadar çok öksürüyorsunuz.", ar: "بالطبع. مجاريك التنفسية ملتهبة، ولهذا تسعل بشدة.", uk: "Звісно. У Вас запалені дихальні шляхи. Тому Ви так сильно кашляєте.", en: "Of course. Your airways are inflamed. That's why you're coughing so much." } },
+    { who: "B", name: "Sie", de: "Brauche ich ein Medikament?",
+      ex: { tr: "„Brauche ich …?“ = „… gerekli mi?“ Basit ve kibar bir soru.", ar: "„Brauche ich …?“ = „هل أحتاج إلى …؟“ سؤال بسيط ومهذّب.", uk: "„Brauche ich …?“ = „Чи потрібні мені …?“ Просте й увічливе запитання.", en: "„Brauche ich …?“ = „Do I need …?“ A simple, polite question." } },
+    { who: "A", name: "Arzt", de: "Ja, ich schreibe Ihnen ein Rezept für einen Hustensaft. Nehmen Sie ihn dreimal am Tag.",
+      ex: { tr: "Evet, size bir öksürük şurubu reçetesi yazıyorum. Günde üç kez alın.", ar: "نعم، سأكتب لك وصفة لشراب السعال. تناوله ثلاث مرات في اليوم.", uk: "Так, я випишу Вам рецепт на сироп від кашлю. Приймайте його тричі на день.", en: "Yes, I'll write you a prescription for cough syrup. Take it three times a day." } },
+    { who: "B", name: "Sie", de: "Ich kann nicht arbeiten. Bekomme ich eine Krankschreibung?",
+      ex: { tr: "„Krankschreibung“ = hastalık raporu. İşvereniniz bunu ister.", ar: "„Krankschreibung“ = شهادة إجازة مرضية. صاحب العمل يحتاجها.", uk: "„Krankschreibung“ = лікарняний. Його потребує роботодавець.", en: "„Krankschreibung“ = sick note. Your employer needs it." } },
+    { who: "A", name: "Arzt", de: "Ja, ich schreibe Sie bis Freitag krank. Gute Besserung!",
+      ex: { tr: "Evet, size cumaya kadar rapor veriyorum. Geçmiş olsun!", ar: "نعم، سأعطيك إجازة مرضية حتى يوم الجمعة. أتمنى لك الشفاء العاجل!", uk: "Так, я дам Вам лікарняний до п'ятниці. Одужуйте!", en: "Yes, I'll sign you off sick until Friday. Get well soon!" } }
+  ],
+  phrases: [
+    { de: "Können Sie das bitte noch einmal erklären?", tr: "Bunu lütfen bir kez daha açıklar mısınız?", ar: "هل يمكنك أن تشرح ذلك مرة أخرى من فضلك؟", uk: "Чи можете Ви, будь ласка, пояснити це ще раз?", en: "Could you please explain that again?" },
+    { de: "Wie oft muss ich das Medikament nehmen?", tr: "İlacı ne sıklıkla almam gerekiyor?", ar: "كم مرة يجب أن أتناول الدواء؟", uk: "Як часто треба приймати ці ліки?", en: "How often do I have to take the medicine?" },
+    { de: "Brauche ich eine Krankschreibung für meinen Arbeitgeber?", tr: "İşverenim için rapora ihtiyacım var mı?", ar: "هل أحتاج إلى شهادة مرضية لصاحب العمل؟", uk: "Чи потрібен мені лікарняний для роботодавця?", en: "Do I need a sick note for my employer?" },
+    { de: "Muss ich noch einmal kommen?", tr: "Tekrar gelmem gerekiyor mu?", ar: "هل يجب أن آتي مرة أخرى؟", uk: "Мені треба прийти ще раз?", en: "Do I need to come back?" }
+  ],
+  task: {
+    say: "Sie haben eine Grippe. Ich schreibe Ihnen ein Rezept.",
+    ask: {
+      de: "Fragen Sie, ob Sie auch eine Krankschreibung bekommen.",
+      tr: "Rapor da alıp alamayacağınızı sorun.",
+      ar: "اسأل هل ستحصل أيضاً على شهادة مرضية.",
+      uk: "Запитайте, чи отримаєте Ви також лікарняний.",
+      en: "Ask whether you will also get a sick note."
+    },
+    model: "Bekomme ich auch eine Krankschreibung?",
+    keys: [["bekomm", "brauch", "krieg", "kann ich", "geben"], ["krankschreibung", "krank", "attest"]],
+    chips: ["Bekomme ich", "auch", "eine Krankschreibung?"]
+  },
+  tip: {
+    de: "Die Praxis schickt die Krankschreibung meistens digital an die Krankenkasse. Sagen Sie Ihrem Arbeitgeber aber schon am ersten Tag Bescheid.",
+    tr: "Muayenehane raporu çoğunlukla dijital olarak sağlık sigortasına gönderir. Ama işvereninize ilk gün hemen haber verin.",
+    ar: "ترسل العيادة الشهادة المرضية غالباً إلكترونياً إلى شركة التأمين الصحي. لكن أخبر صاحب العمل منذ اليوم الأول.",
+    uk: "Зазвичай практика надсилає лікарняний до лікарняної каси в електронному вигляді. Але повідомте роботодавця вже в перший день.",
+    en: "The practice usually sends the sick note digitally to your health insurer. But tell your employer on the very first day."
+  }
+},
+{
+  id: "arzt-4", area: "arzt", title: "In der Apotheke",
+  scene: "Apotheke",
+  intro: {
+    de: "Sie gehen mit dem Rezept in die Apotheke. Dort bekommen Sie Ihr Medikament und fragen, wie Sie es nehmen.",
+    tr: "Reçeteyle eczaneye gidiyorsunuz. Orada ilacınızı alır ve nasıl kullanacağınızı sorarsınız.",
+    ar: "تذهب بالوصفة إلى الصيدلية. هناك تستلم دواءك وتسأل كيف تتناوله.",
+    uk: "Ви йдете з рецептом до аптеки. Там Ви отримуєте ліки й питаєте, як їх приймати.",
+    en: "You take your prescription to the pharmacy. There you get your medicine and ask how to take it."
+  },
+  dialog: [
+    { who: "A", name: "Apotheke", de: "Guten Tag. Was darf es sein?",
+      ex: { tr: "İyi günler. Ne istersiniz?", ar: "مرحباً. بماذا أخدمك؟", uk: "Добрий день. Що бажаєте?", en: "Hello. What can I get you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag. Ich möchte dieses Rezept einlösen.",
+      ex: { tr: "„ein Rezept einlösen“ = reçeteyi verip ilacı almak.", ar: "„ein Rezept einlösen“ = أن تقدّم الوصفة وتستلم الدواء.", uk: "„ein Rezept einlösen“ = віддати рецепт і отримати ліки.", en: "„ein Rezept einlösen“ = to hand in a prescription and get the medicine." } },
+    { who: "A", name: "Apotheke", de: "Gern. Einen Moment, bitte. So, hier ist Ihr Antibiotikum.",
+      ex: { tr: "Memnuniyetle. Bir dakika lütfen. İşte antibiyotiğiniz.", ar: "بكل سرور. لحظة من فضلك. تفضّل، هذا المضاد الحيوي الخاص بك.", uk: "Залюбки. Хвилинку, будь ласка. Ось Ваш антибіотик.", en: "Sure. One moment, please. Here is your antibiotic." } },
+    { who: "B", name: "Sie", de: "Wie muss ich die Tabletten nehmen?",
+      ex: { tr: "Kullanımı her zaman sorun: ne zaman, kaç tane, yemekten önce mi sonra mı?", ar: "اسأل دائماً عن طريقة الاستعمال: متى، وكم حبة، وقبل الأكل أم بعده؟", uk: "Завжди питайте, як приймати: коли, скільки, до чи після їди.", en: "Always ask how to take it: when, how many, before or after meals." } },
+    { who: "A", name: "Apotheke", de: "Zweimal täglich eine Tablette, morgens und abends nach dem Essen.",
+      ex: { tr: "Günde iki kez birer tablet, sabah ve akşam yemekten sonra.", ar: "حبة واحدة مرتين يومياً، صباحاً ومساءً بعد الأكل.", uk: "По одній таблетці двічі на день, уранці й увечері після їди.", en: "One tablet twice a day, morning and evening after meals." } },
+    { who: "B", name: "Sie", de: "Muss ich etwas bezahlen?",
+      ex: { tr: "Reçeteli ilaçlarda genelde küçük bir katkı payı (Zuzahlung) ödenir.", ar: "عادةً تدفع مساهمة صغيرة (Zuzahlung) عن الأدوية الموصوفة.", uk: "За ліки за рецептом зазвичай сплачують невелику доплату (Zuzahlung).", en: "For prescription medicine you usually pay a small co-payment (Zuzahlung)." } },
+    { who: "A", name: "Apotheke", de: "Ja, die Zuzahlung beträgt 5 Euro. Möchten Sie eine Quittung?",
+      ex: { tr: "Evet, katkı payı 5 euro. Fiş ister misiniz?", ar: "نعم، المساهمة 5 يورو. هل تريد إيصالاً؟", uk: "Так, доплата становить 5 євро. Вам потрібна квитанція?", en: "Yes, the co-payment is 5 euros. Would you like a receipt?" } }
+  ],
+  phrases: [
+    { de: "Ich möchte dieses Rezept einlösen.", tr: "Bu reçeteyi vermek istiyorum.", ar: "أريد صرف هذه الوصفة.", uk: "Я хочу отримати ліки за цим рецептом.", en: "I'd like to fill this prescription." },
+    { de: "Muss ich die Tabletten vor oder nach dem Essen nehmen?", tr: "Tabletleri yemekten önce mi sonra mı almalıyım?", ar: "هل أتناول الحبوب قبل الأكل أم بعده؟", uk: "Таблетки треба приймати до чи після їди?", en: "Should I take the tablets before or after meals?" },
+    { de: "Haben Sie etwas gegen Kopfschmerzen?", tr: "Baş ağrısı için bir şeyiniz var mı?", ar: "هل عندكم شيء للصداع؟", uk: "У Вас є щось від головного болю?", en: "Do you have something for a headache?" },
+    { de: "Kann ich bitte eine Quittung bekommen?", tr: "Fiş alabilir miyim lütfen?", ar: "هل يمكنني الحصول على إيصال من فضلك؟", uk: "Можна мені, будь ласка, квитанцію?", en: "Can I have a receipt, please?" }
+  ],
+  task: {
+    say: "Hier ist Ihr Medikament. Haben Sie noch Fragen?",
+    ask: {
+      de: "Fragen Sie, wie oft Sie die Tabletten nehmen müssen.",
+      tr: "Tabletleri ne sıklıkla almanız gerektiğini sorun.",
+      ar: "اسأل كم مرة يجب أن تتناول الحبوب.",
+      uk: "Запитайте, як часто треба приймати таблетки.",
+      en: "Ask how often you have to take the tablets."
+    },
+    model: "Ja, wie oft muss ich die Tabletten nehmen?",
+    keys: [["oft", "wie viel", "wann", "mal"], ["tablette", "medikament", "nehm"]],
+    chips: ["Ja,", "wie oft", "muss ich", "die Tabletten nehmen?"]
+  },
+  tip: {
+    de: "Für Medikamente auf Rezept zahlen Erwachsene meistens 5 bis 10 Euro Zuzahlung. Kinder und Jugendliche unter 18 Jahren zahlen nichts.",
+    tr: "Reçeteli ilaçlar için yetişkinler genellikle 5 ila 10 euro katkı payı öder. 18 yaşından küçük çocuklar ve gençler hiçbir şey ödemez.",
+    ar: "يدفع البالغون عادةً مساهمة من 5 إلى 10 يورو عن الأدوية الموصوفة. الأطفال والمراهقون دون 18 عاماً لا يدفعون شيئاً.",
+    uk: "За ліки за рецептом дорослі зазвичай доплачують від 5 до 10 євро. Діти й підлітки до 18 років не платять нічого.",
+    en: "Adults usually pay a co-payment of 5 to 10 euros for prescription medicine. Children and teenagers under 18 pay nothing."
+  }
+}
+);
+
+// Bereich: Elterngespräch
+SPRACHE.push(
+{
+  id: "eltern-1", area: "eltern", title: "Einen Gesprächstermin ausmachen",
+  scene: "Klassenzimmer nach dem Unterricht",
+  intro: {
+    de: "Sie möchten mit der Klassenlehrerin über Ihr Kind sprechen. Dafür machen Sie einen Termin aus.",
+    tr: "Sınıf öğretmeniyle çocuğunuz hakkında konuşmak istiyorsunuz. Bunun için bir randevu alıyorsunuz.",
+    ar: "تريد أن تتحدث مع معلمة الصف عن طفلك. لذلك تحدّد معها موعداً.",
+    uk: "Ви хочете поговорити з класною керівницею про свою дитину. Для цього домовляєтеся про зустріч.",
+    en: "You want to talk to the class teacher about your child. To do this, you arrange an appointment."
+  },
+  dialog: [
+    { who: "A", name: "Lehrerin", de: "Guten Tag! Kann ich Ihnen helfen?",
+      ex: { tr: "İyi günler! Size yardımcı olabilir miyim?", ar: "مرحباً! هل يمكنني مساعدتك؟", uk: "Добрий день! Чим можу допомогти?", en: "Hello! Can I help you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag. Ich bin der Vater von Emre aus der 3b. Ich möchte gern einen Termin für ein Gespräch ausmachen.",
+      ex: { tr: "Önce kim olduğunuzu ve çocuğunuzun sınıfını söyleyin. „einen Termin ausmachen“ = randevu almak.", ar: "قل أولاً من أنت وفي أي صف طفلك. „einen Termin ausmachen“ = تحديد موعد.", uk: "Спочатку скажіть, хто Ви і в якому класі дитина. „einen Termin ausmachen“ = домовитися про зустріч.", en: "First say who you are and your child's class. „einen Termin ausmachen“ = to arrange an appointment." } },
+    { who: "A", name: "Lehrerin", de: "Gern. Worum geht es denn?",
+      ex: { tr: "Memnuniyetle. Konu nedir?", ar: "بكل سرور. عمّ يدور الأمر؟", uk: "Охоче. А про що йдеться?", en: "Of course. What is it about?" } },
+    { who: "B", name: "Sie", de: "Emre hat zurzeit Probleme in Mathe. Ich mache mir ein bisschen Sorgen.",
+      ex: { tr: "Konuyu kısaca söyleyin. „Ich mache mir Sorgen“ = endişeleniyorum.", ar: "اذكر الموضوع باختصار. „Ich mache mir Sorgen“ = أنا قلق.", uk: "Коротко назвіть тему. „Ich mache mir Sorgen“ = я хвилююся.", en: "Say the topic briefly. „Ich mache mir Sorgen“ = I am worried." } },
+    { who: "A", name: "Lehrerin", de: "Das verstehe ich. Passt Ihnen Donnerstag um 14 Uhr?",
+      ex: { tr: "Anlıyorum. Perşembe saat 14 size uyar mı?", ar: "أفهم ذلك. هل يناسبك يوم الخميس الساعة الثانية ظهراً؟", uk: "Розумію. Вам підходить четвер о 14:00?", en: "I understand. Does Thursday at 2 p.m. suit you?" } },
+    { who: "B", name: "Sie", de: "Am Donnerstag kann ich leider nicht. Geht es auch am Freitag?",
+      ex: { tr: "„leider“ = maalesef. Böylece kibarca hayır deyip başka bir gün önerirsiniz.", ar: "„leider“ = للأسف. هكذا ترفض بلطف وتقترح يوماً آخر.", uk: "„leider“ = на жаль. Так Ви ввічливо відмовляєте й пропонуєте інший день.", en: "„leider“ = unfortunately. This way you say no politely and suggest another day." } },
+    { who: "A", name: "Lehrerin", de: "Ja, Freitag um 13:30 Uhr geht. Wir treffen uns hier im Klassenzimmer.",
+      ex: { tr: "Evet, cuma saat 13:30 olur. Burada, sınıfta buluşuruz.", ar: "نعم، يوم الجمعة الساعة الواحدة والنصف ممكن. نلتقي هنا في الصف.", uk: "Так, у п'ятницю о 13:30 можна. Зустрінемося тут, у класі.", en: "Yes, Friday at 1:30 p.m. works. We'll meet here in the classroom." } }
+  ],
+  phrases: [
+    { de: "Ich möchte gern einen Gesprächstermin mit Ihnen ausmachen.", tr: "Sizinle bir görüşme randevusu almak istiyorum.", ar: "أودّ أن أحدّد معك موعداً للحديث.", uk: "Я хотів би домовитися з Вами про розмову.", en: "I would like to arrange a meeting with you." },
+    { de: "Wann haben Sie Zeit?", tr: "Ne zaman vaktiniz var?", ar: "متى يكون لديك وقت؟", uk: "Коли у Вас є час?", en: "When do you have time?" },
+    { de: "Am Dienstag kann ich leider nicht. Geht es auch am Mittwoch?", tr: "Salı günü maalesef gelemiyorum. Çarşamba da olur mu?", ar: "للأسف لا أستطيع يوم الثلاثاء. هل يمكن يوم الأربعاء؟", uk: "У вівторок я, на жаль, не можу. А в середу можна?", en: "Unfortunately I can't on Tuesday. Is Wednesday possible too?" },
+    { de: "Kann ich Ihnen auch eine E-Mail schreiben?", tr: "Size e-posta da yazabilir miyim?", ar: "هل يمكنني أيضاً أن أرسل لك بريداً إلكترونياً؟", uk: "Чи можу я також написати Вам електронного листа?", en: "Can I also write you an email?" }
+  ],
+  task: {
+    say: "Guten Tag! Was kann ich für Sie tun?",
+    ask: {
+      de: "Sagen Sie: Sie möchten einen Termin für ein Gespräch ausmachen.",
+      tr: "Söyleyin: Bir görüşme için randevu almak istiyorsunuz.",
+      ar: "قل: تريد أن تحدّد موعداً للحديث.",
+      uk: "Скажіть: Ви хочете домовитися про зустріч для розмови.",
+      en: "Say: you would like to arrange an appointment for a talk."
+    },
+    model: "Ich möchte gern einen Termin für ein Gespräch ausmachen.",
+    keys: [["termin", "gespräch", "gespraech", "sprechstunde"], ["möchte", "moechte", "würde", "wuerde", "gern", "will"], ["ausmachen", "vereinbaren", "machen", "haben", "bekommen"]],
+    chips: ["Ich möchte gern", "einen Termin", "für ein Gespräch", "ausmachen."]
+  },
+  tip: {
+    de: "Viele Lehrkräfte haben eine feste Sprechstunde. Einen Termin können Sie oft auch über das Hausaufgabenheft, per E-Mail oder über die Schul-App ausmachen.",
+    tr: "Birçok öğretmenin sabit bir görüşme saati vardır. Randevuyu çoğu zaman ödev defteri, e-posta veya okul uygulaması üzerinden de alabilirsiniz.",
+    ar: "لدى كثير من المعلمين ساعة استقبال ثابتة. يمكنك غالباً تحديد موعد أيضاً عبر دفتر الواجبات أو البريد الإلكتروني أو تطبيق المدرسة.",
+    uk: "Багато вчителів мають постійні години для консультацій. Про зустріч часто можна домовитися також через щоденник, електронною поштою або в шкільному застосунку.",
+    en: "Many teachers have fixed office hours. You can often also arrange an appointment through the homework diary, by email or via the school app."
+  }
+},
+{
+  id: "eltern-2", area: "eltern", title: "Über Noten und Lernen sprechen",
+  scene: "Elternsprechtag in der Schule",
+  intro: {
+    de: "Am Elternsprechtag sprechen Sie mit dem Klassenlehrer. Sie fragen nach den Noten und wie Sie helfen können.",
+    tr: "Veli görüşme gününde sınıf öğretmeniyle konuşuyorsunuz. Notları ve nasıl yardımcı olabileceğinizi soruyorsunuz.",
+    ar: "في يوم لقاء أولياء الأمور تتحدث مع معلم الصف. تسأل عن الدرجات وكيف يمكنك المساعدة.",
+    uk: "У день батьківських консультацій Ви розмовляєте з класним керівником. Ви питаєте про оцінки і як можете допомогти.",
+    en: "On parent-teacher day you talk to the class teacher. You ask about the grades and how you can help."
+  },
+  dialog: [
+    { who: "A", name: "Lehrer", de: "Schön, dass Sie da sind. Ihre Tochter ist freundlich und arbeitet gut mit.",
+      ex: { tr: "Geldiğinize sevindim. Kızınız nazik ve derse iyi katılıyor.", ar: "يسعدني أنك حضرت. ابنتك لطيفة وتشارك جيداً في الدرس.", uk: "Добре, що Ви прийшли. Ваша донька привітна й активно працює на уроках.", en: "Nice that you're here. Your daughter is friendly and participates well." } },
+    { who: "B", name: "Sie", de: "Danke. Aber ihre Noten in Deutsch sind schlechter geworden. Woran liegt das?",
+      ex: { tr: "„Woran liegt das?“ = Bunun sebebi ne? Bir sorunun nedenini sormak için kullanılır.", ar: "„Woran liegt das?“ = ما سبب ذلك؟ تسأل بها عن سبب مشكلة.", uk: "„Woran liegt das?“ = У чому причина? Так питають про причину проблеми.", en: "„Woran liegt das?“ = What is the reason for that? You use it to ask why there is a problem." } },
+    { who: "A", name: "Lehrer", de: "Sie liest noch etwas langsam. Im letzten Diktat hatte sie eine Vier.",
+      ex: { tr: "Hâlâ biraz yavaş okuyor. Son yazdırma sınavında 4 aldı. (1 en iyi, 6 en kötü not)", ar: "ما زالت تقرأ ببطء قليلاً. في الإملاء الأخير حصلت على 4. (1 أفضل درجة و6 أسوأ درجة)", uk: "Вона ще читає трохи повільно. За останній диктант отримала четвірку. (1 – найкраща оцінка, 6 – найгірша)", en: "She still reads a bit slowly. She got a 4 in the last dictation. (1 is the best grade, 6 the worst)" } },
+    { who: "B", name: "Sie", de: "Wie kann ich sie zu Hause unterstützen?",
+      ex: { tr: "„unterstützen“ = desteklemek. Böylece işbirliği yapmak istediğinizi gösterirsiniz.", ar: "„unterstützen“ = يدعم. هكذا تُظهر أنك تريد التعاون.", uk: "„unterstützen“ = підтримувати. Так Ви показуєте, що хочете співпрацювати.", en: "„unterstützen“ = to support. This shows that you want to work together." } },
+    { who: "A", name: "Lehrer", de: "Lesen Sie jeden Tag zehn Minuten mit ihr. Am Dienstag gibt es außerdem eine Förderstunde.",
+      ex: { tr: "Her gün onunla on dakika okuyun. Ayrıca salı günü bir destek dersi var.", ar: "اقرأ معها عشر دقائق كل يوم. وهناك أيضاً حصة دعم يوم الثلاثاء.", uk: "Читайте з нею щодня по десять хвилин. Крім того, у вівторок є додаткове заняття.", en: "Read with her for ten minutes every day. There is also a support lesson on Tuesday." } },
+    { who: "B", name: "Sie", de: "Das ist gut. Kann sie an der Förderstunde teilnehmen?",
+      ex: { tr: "„teilnehmen an“ = katılmak. Desteği hemen istemek iyi bir fikirdir.", ar: "„teilnehmen an“ = يشارك في. من الجيد أن تطلب الدعم مباشرة.", uk: "„teilnehmen an“ = брати участь у. Добре одразу попросити про підтримку.", en: "„teilnehmen an“ = to take part in. It's good to ask for support right away." } },
+    { who: "A", name: "Lehrer", de: "Ja, ich melde sie an. Und achten Sie bitte darauf, dass sie ihre Hausaufgaben macht.",
+      ex: { tr: "Evet, onu kaydederim. Lütfen ödevlerini yapmasına da dikkat edin.", ar: "نعم، سأسجّلها. ومن فضلك انتبه إلى أن تقوم بواجباتها المنزلية.", uk: "Так, я її запишу. І, будь ласка, стежте, щоб вона робила домашні завдання.", en: "Yes, I'll sign her up. And please make sure she does her homework." } }
+  ],
+  phrases: [
+    { de: "Wie läuft es bei meinem Kind in der Schule?", tr: "Çocuğumun okulda durumu nasıl?", ar: "كيف حال طفلي في المدرسة؟", uk: "Як справи в моєї дитини в школі?", en: "How is my child doing at school?" },
+    { de: "Wie kann ich mein Kind zu Hause unterstützen?", tr: "Çocuğumu evde nasıl destekleyebilirim?", ar: "كيف يمكنني أن أدعم طفلي في البيت؟", uk: "Як я можу підтримати свою дитину вдома?", en: "How can I support my child at home?" },
+    { de: "Gibt es an der Schule Förderunterricht oder Nachhilfe?", tr: "Okulda destek dersi veya özel ders var mı?", ar: "هل توجد في المدرسة دروس دعم أو دروس تقوية؟", uk: "Чи є в школі додаткові заняття або репетиторство?", en: "Is there extra support or tutoring at the school?" },
+    { de: "Mein Kind braucht sehr lange für die Hausaufgaben.", tr: "Çocuğum ödevleri için çok uzun zaman harcıyor.", ar: "يحتاج طفلي إلى وقت طويل جداً لحلّ الواجبات.", uk: "Моїй дитині потрібно дуже багато часу на домашні завдання.", en: "My child takes a very long time to do the homework." }
+  ],
+  task: {
+    say: "Ihr Sohn hat in Mathe gerade eine Vier.",
+    ask: {
+      de: "Fragen Sie: Wie können Sie Ihr Kind zu Hause unterstützen?",
+      tr: "Sorun: Çocuğunuzu evde nasıl destekleyebilirsiniz?",
+      ar: "اسأل: كيف يمكنك أن تدعم طفلك في البيت؟",
+      uk: "Запитайте: як Ви можете підтримати дитину вдома?",
+      en: "Ask: how can you support your child at home?"
+    },
+    model: "Wie kann ich mein Kind zu Hause unterstützen?",
+    keys: [["wie", "was"], ["unterstütz", "unterstuetz", "helfen", "hilf", "förder", "foerder"], ["hause", "daheim"]],
+    chips: ["Wie kann ich", "mein Kind", "zu Hause", "unterstützen?"]
+  },
+  tip: {
+    de: "In Deutschland ist 1 die beste Note und 6 die schlechteste. Wenn Sie Bürgergeld, Wohngeld oder Kinderzuschlag bekommen, kann das Bildungspaket Nachhilfe bezahlen. Fragen Sie in der Schule danach.",
+    tr: "Almanya'da en iyi not 1, en kötü not 6'dır. Vatandaşlık parası (Bürgergeld), konut yardımı (Wohngeld) veya çocuk ek ödeneği (Kinderzuschlag) alıyorsanız, eğitim paketi (Bildungspaket) özel dersi ödeyebilir. Okulda sorun.",
+    ar: "في ألمانيا الدرجة 1 هي الأفضل و6 هي الأسوأ. إذا كنت تحصل على Bürgergeld أو Wohngeld أو Kinderzuschlag، فقد تدفع حزمة التعليم (Bildungspaket) تكاليف دروس التقوية. اسأل عن ذلك في المدرسة.",
+    uk: "У Німеччині 1 – найкраща оцінка, а 6 – найгірша. Якщо Ви отримуєте Bürgergeld, Wohngeld або Kinderzuschlag, освітній пакет (Bildungspaket) може оплатити репетитора. Запитайте про це в школі.",
+    en: "In Germany, 1 is the best grade and 6 the worst. If you receive Bürgergeld, Wohngeld or Kinderzuschlag, the education package (Bildungspaket) can pay for tutoring. Ask about it at the school."
+  }
+},
+{
+  id: "eltern-3", area: "eltern", title: "In der Kita: Abholen und Krankheit",
+  scene: "Anruf in der Kita am Morgen",
+  intro: {
+    de: "Ihr Kind ist krank. Sie rufen in der Kita an und sagen auch, wer Ihr Kind später abholt.",
+    tr: "Çocuğunuz hasta. Kreşi arıyorsunuz ve çocuğunuzu daha sonra kimin alacağını da söylüyorsunuz.",
+    ar: "طفلك مريض. تتصل بالروضة وتخبرهم أيضاً من سيأخذ طفلك لاحقاً.",
+    uk: "Ваша дитина захворіла. Ви телефонуєте в дитячий садок і також кажете, хто згодом забиратиме дитину.",
+    en: "Your child is sick. You call the daycare and also say who will pick up your child later."
+  },
+  dialog: [
+    { who: "A", name: "Erzieherin", de: "Kita Sonnenblume, guten Morgen!",
+      ex: { tr: "Ayçiçeği Kreşi, günaydın!", ar: "روضة عبّاد الشمس، صباح الخير!", uk: "Дитячий садок „Соняшник“, доброго ранку!", en: "Sunflower Daycare, good morning!" } },
+    { who: "B", name: "Sie", de: "Guten Morgen. Hier ist die Mutter von Lina aus der Bärengruppe. Lina ist krank und kommt heute nicht.",
+      ex: { tr: "Telefonda önce adınızı ve çocuğun grubunu söyleyin. „Hier ist …“ = Ben … .", ar: "على الهاتف اذكر أولاً من أنت ومجموعة طفلك. „Hier ist …“ = معك … .", uk: "Телефоном спочатку скажіть, хто Ви і з якої групи дитина. „Hier ist …“ = Це … .", en: "On the phone, first say who you are and your child's group. „Hier ist …“ = This is … ." } },
+    { who: "A", name: "Erzieherin", de: "Oh, gute Besserung! Was hat sie denn?",
+      ex: { tr: "Ah, geçmiş olsun! Nesi var?", ar: "أوه، نتمنى لها الشفاء! ما بها؟", uk: "Ой, одужуйте! А що з нею?", en: "Oh, get well soon! What's wrong with her?" } },
+    { who: "B", name: "Sie", de: "Sie hat Fieber und Husten. Ich gehe heute mit ihr zum Kinderarzt.",
+      ex: { tr: "Belirtileri kısaca söyleyin: „Fieber“ = ateş, „Husten“ = öksürük.", ar: "اذكر الأعراض باختصار: „Fieber“ = حمّى، „Husten“ = سعال.", uk: "Коротко назвіть симптоми: „Fieber“ = температура, „Husten“ = кашель.", en: "Name the symptoms briefly: „Fieber“ = fever, „Husten“ = cough." } },
+    { who: "A", name: "Erzieherin", de: "Danke für den Anruf. Bitte bringen Sie Lina erst wieder, wenn sie einen Tag fieberfrei ist.",
+      ex: { tr: "Aradığınız için teşekkürler. Lütfen Lina'yı ancak bir gün ateşsiz kaldıktan sonra tekrar getirin.", ar: "شكراً على الاتصال. من فضلك لا تُحضر لينا مرة أخرى إلا بعد أن تبقى يوماً كاملاً بلا حمّى.", uk: "Дякую за дзвінок. Будь ласка, приводьте Ліну знову лише тоді, коли в неї день не буде температури.", en: "Thanks for calling. Please only bring Lina back when she has been fever-free for a day." } },
+    { who: "B", name: "Sie", de: "Gut. Wenn sie wieder gesund ist, holt meine Schwester sie ab. Ist das in Ordnung?",
+      ex: { tr: "„abholen“ = (çocuğu) almak. Başka biri alacaksa bunu mutlaka önceden söyleyin.", ar: "„abholen“ = يأخذ (الطفل). إذا سيأخذه شخص آخر فقل ذلك مسبقاً دائماً.", uk: "„abholen“ = забирати (дитину). Якщо забиратиме інша людина, обов'язково скажіть про це заздалегідь.", en: "„abholen“ = to pick up (the child). If someone else is coming, always say so in advance." } },
+    { who: "A", name: "Erzieherin", de: "Ja, aber wir brauchen dafür eine schriftliche Erlaubnis von Ihnen. Ihre Schwester muss ihren Ausweis mitbringen.",
+      ex: { tr: "Evet, ama bunun için sizden yazılı bir izin gerekiyor. Kız kardeşiniz kimliğini yanında getirmeli.", ar: "نعم، لكننا نحتاج إلى إذن مكتوب منك. ويجب أن تُحضر أختك بطاقة هويتها.", uk: "Так, але для цього нам потрібен Ваш письмовий дозвіл. Ваша сестра має взяти з собою посвідчення особи.", en: "Yes, but we need written permission from you for that. Your sister must bring her ID." } }
+  ],
+  phrases: [
+    { de: "Mein Kind ist krank und kommt heute nicht.", tr: "Çocuğum hasta ve bugün gelmeyecek.", ar: "طفلي مريض ولن يأتي اليوم.", uk: "Моя дитина хвора і сьогодні не прийде.", en: "My child is sick and won't come today." },
+    { de: "Heute holt meine Nachbarin mein Kind ab.", tr: "Bugün çocuğumu komşum alacak.", ar: "اليوم ستأخذ جارتي طفلي.", uk: "Сьогодні мою дитину забере сусідка.", en: "Today my neighbour will pick up my child." },
+    { de: "Ich komme heute etwas später, gegen 16 Uhr.", tr: "Bugün biraz geç geleceğim, saat 16 gibi.", ar: "سآتي اليوم متأخراً قليلاً، حوالي الساعة الرابعة.", uk: "Сьогодні я прийду трохи пізніше, близько 16:00.", en: "I'll come a bit later today, around 4 p.m." },
+    { de: "Brauchen Sie eine Bescheinigung vom Arzt?", tr: "Doktordan bir belge gerekiyor mu?", ar: "هل تحتاجون إلى شهادة من الطبيب؟", uk: "Вам потрібна довідка від лікаря?", en: "Do you need a doctor's certificate?" }
+  ],
+  task: {
+    say: "Kita Sonnenblume, guten Morgen!",
+    ask: {
+      de: "Sagen Sie: Ihr Kind ist krank und kommt heute nicht.",
+      tr: "Söyleyin: Çocuğunuz hasta ve bugün gelmeyecek.",
+      ar: "قل: طفلك مريض ولن يأتي اليوم.",
+      uk: "Скажіть: Ваша дитина хвора і сьогодні не прийде.",
+      en: "Say: your child is sick and won't come today."
+    },
+    model: "Guten Morgen. Mein Kind ist krank und kommt heute nicht.",
+    keys: [["krank", "fieber"], ["heute"], ["nicht", "kein", "zu hause"]],
+    chips: ["Guten Morgen.", "Mein Kind ist krank", "und kommt", "heute nicht."]
+  },
+  tip: {
+    de: "Melden Sie Ihr Kind morgens früh in der Kita ab. Bei ansteckenden Krankheiten wie Magen-Darm oder Läusen müssen Sie die Kita informieren.",
+    tr: "Çocuğunuzu sabah erkenden kreşe hasta olarak bildirin. Mide-bağırsak enfeksiyonu veya bit gibi bulaşıcı hastalıklarda kreşi bilgilendirmek zorundasınız.",
+    ar: "أبلغ الروضة في الصباح الباكر بغياب طفلك. في حالة الأمراض المعدية مثل التهاب المعدة والأمعاء أو القمل يجب عليك إبلاغ الروضة.",
+    uk: "Повідомте садок про відсутність дитини рано-вранці. Про заразні хвороби, як-от кишкова інфекція чи воші, Ви зобов'язані повідомити садок.",
+    en: "Call in sick at the daycare early in the morning. For contagious illnesses such as stomach bugs or lice, you must inform the daycare."
+  }
+},
+{
+  id: "eltern-4", area: "eltern", title: "Beim Elternabend nachfragen",
+  scene: "Elternabend im Klassenzimmer",
+  intro: {
+    de: "Beim Elternabend erzählt die Lehrerin von der Klassenfahrt. Sie fragen nach Kosten, Formular und Hilfe beim Übersetzen.",
+    tr: "Veli toplantısında öğretmen sınıf gezisini anlatıyor. Siz masrafları, formu ve tercüme yardımını soruyorsunuz.",
+    ar: "في اجتماع أولياء الأمور تتحدث المعلمة عن الرحلة المدرسية. تسأل عن التكاليف والاستمارة والمساعدة في الترجمة.",
+    uk: "На батьківських зборах учителька розповідає про шкільну поїздку. Ви питаєте про вартість, формуляр і допомогу з перекладом.",
+    en: "At the parents' evening the teacher talks about the class trip. You ask about the costs, the form and help with translation."
+  },
+  dialog: [
+    { who: "A", name: "Lehrerin", de: "Im Mai fahren wir mit der Klasse für drei Tage in ein Schullandheim. Haben Sie Fragen?",
+      ex: { tr: "Mayıs ayında sınıfla üç günlüğüne bir okul kampına gidiyoruz. Sorunuz var mı?", ar: "في شهر مايو سنسافر مع الصف لمدة ثلاثة أيام إلى بيت ريفي مدرسي. هل لديكم أسئلة؟", uk: "У травні ми з класом їдемо на три дні до шкільного табору. У Вас є запитання?", en: "In May we're going on a three-day trip with the class to a school camp. Do you have any questions?" } },
+    { who: "B", name: "Sie", de: "Ja, ich habe eine Frage. Wie viel kostet die Klassenfahrt?",
+      ex: { tr: "„Ich habe eine Frage“ ile kibarca söz alırsınız. „Wie viel kostet …?“ = … ne kadar?", ar: "بعبارة „Ich habe eine Frage“ تطلب الكلام بأدب. „Wie viel kostet …?“ = كم يكلّف …؟", uk: "Фразою „Ich habe eine Frage“ Ви ввічливо берете слово. „Wie viel kostet …?“ = Скільки коштує …?", en: "„Ich habe eine Frage“ is a polite way to speak up. „Wie viel kostet …?“ = How much does … cost?" } },
+    { who: "A", name: "Lehrerin", de: "Sie kostet ungefähr 180 Euro. Sie können das Geld auch in Raten bezahlen.",
+      ex: { tr: "Yaklaşık 180 euro tutuyor. Parayı taksitle de ödeyebilirsiniz.", ar: "تكلّف حوالي 180 يورو. يمكنكم أيضاً دفع المبلغ على أقساط.", uk: "Вона коштує приблизно 180 євро. Гроші можна сплатити й частинами.", en: "It costs about 180 euros. You can also pay the money in instalments." } },
+    { who: "B", name: "Sie", de: "Gibt es dafür auch finanzielle Hilfe?",
+      ex: { tr: "Para konusunu sormak normaldir. „finanzielle Hilfe“ = maddi yardım.", ar: "من الطبيعي أن تسأل عن المال. „finanzielle Hilfe“ = مساعدة مالية.", uk: "Питати про гроші – це нормально. „finanzielle Hilfe“ = фінансова допомога.", en: "It's normal to ask about money. „finanzielle Hilfe“ = financial help." } },
+    { who: "A", name: "Lehrerin", de: "Ja, mit dem Bildungspaket zahlen das Jobcenter oder die Stadt die Kosten. Hier ist das Formular.",
+      ex: { tr: "Evet, eğitim paketi (Bildungspaket) ile masrafları iş ajansı (Jobcenter) veya belediye öder. Form burada.", ar: "نعم، مع حزمة التعليم (Bildungspaket) يدفع مركز العمل (Jobcenter) أو البلدية التكاليف. هذه هي الاستمارة.", uk: "Так, за освітнім пакетом (Bildungspaket) витрати оплачує Jobcenter або місто. Ось формуляр.", en: "Yes, with the education package the Jobcenter or the city pays the costs. Here is the form." } },
+    { who: "B", name: "Sie", de: "Danke. Ich habe leider nicht alles verstanden. Gibt es beim nächsten Mal einen Dolmetscher?",
+      ex: { tr: "Anlamadığınızı söylemek tamamen normaldir. „Dolmetscher“ = tercüman.", ar: "من الطبيعي تماماً أن تقول إنك لم تفهم. „Dolmetscher“ = مترجم فوري.", uk: "Сказати, що Ви не все зрозуміли, – цілком нормально. „Dolmetscher“ = усний перекладач.", en: "It's completely fine to say you didn't understand. „Dolmetscher“ = interpreter." } },
+    { who: "A", name: "Lehrerin", de: "Gute Frage. Ich frage die Schulleitung. Sie können auch gern eine Person zum Übersetzen mitbringen.",
+      ex: { tr: "Güzel soru. Okul müdürlüğüne soracağım. Tercüme için yanınızda birini de getirebilirsiniz.", ar: "سؤال جيد. سأسأل إدارة المدرسة. ويمكنك أيضاً أن تُحضر معك شخصاً للترجمة.", uk: "Гарне запитання. Я запитаю в дирекції школи. Ви також можете привести з собою когось для перекладу.", en: "Good question. I'll ask the head of the school. You're also welcome to bring someone to translate." } }
+  ],
+  phrases: [
+    { de: "Wie viel kostet die Klassenfahrt?", tr: "Sınıf gezisi ne kadar tutuyor?", ar: "كم تكلّف الرحلة المدرسية؟", uk: "Скільки коштує шкільна поїздка?", en: "How much does the class trip cost?" },
+    { de: "Bis wann muss ich das Formular abgeben?", tr: "Formu en geç ne zamana kadar teslim etmeliyim?", ar: "حتى متى يجب أن أسلّم الاستمارة؟", uk: "До якого числа треба здати формуляр?", en: "By when do I have to hand in the form?" },
+    { de: "Können Sie das bitte noch einmal langsam erklären?", tr: "Bunu lütfen bir kez daha yavaşça açıklayabilir misiniz?", ar: "هل يمكنك أن تشرح ذلك مرة أخرى ببطء من فضلك؟", uk: "Чи можете Ви, будь ласка, ще раз повільно це пояснити?", en: "Could you please explain that again slowly?" },
+    { de: "Gibt es einen Dolmetscher oder Informationen in meiner Sprache?", tr: "Tercüman veya benim dilimde bilgi var mı?", ar: "هل يوجد مترجم أو معلومات بلغتي؟", uk: "Чи є перекладач або інформація моєю мовою?", en: "Is there an interpreter or information in my language?" }
+  ],
+  task: {
+    say: "Hat noch jemand Fragen zur Klassenfahrt?",
+    ask: {
+      de: "Fragen Sie: Bis wann müssen Sie das Formular abgeben?",
+      tr: "Sorun: Formu en geç ne zamana kadar teslim etmeniz gerekiyor?",
+      ar: "اسأل: حتى متى يجب أن تسلّم الاستمارة؟",
+      uk: "Запитайте: до якого числа Ви маєте здати формуляр?",
+      en: "Ask: by when do you have to hand in the form?"
+    },
+    model: "Ja. Bis wann muss ich das Formular abgeben?",
+    keys: [["wann", "datum", "frist"], ["formular", "zettel", "anmeldung", "blatt"], ["abgeben", "zurück", "zurueck", "bringen", "geben", "einreichen"]],
+    chips: ["Ja.", "Bis wann", "muss ich das Formular", "abgeben?"]
+  },
+  tip: {
+    de: "Gehen Sie zum Elternabend, auch wenn Sie nicht alles verstehen. Sie dürfen eine Person zum Übersetzen mitbringen. Unterschreiben Sie nur, was Sie verstanden haben.",
+    tr: "Her şeyi anlamasanız bile veli toplantısına gidin. Tercüme için yanınızda birini getirebilirsiniz. Yalnızca anladığınız şeyleri imzalayın.",
+    ar: "اذهب إلى اجتماع أولياء الأمور حتى لو لم تفهم كل شيء. يمكنك أن تُحضر معك شخصاً للترجمة. لا توقّع إلا على ما فهمته.",
+    uk: "Ходіть на батьківські збори, навіть якщо розумієте не все. Ви можете привести з собою когось для перекладу. Підписуйте лише те, що зрозуміли.",
+    en: "Go to the parents' evening even if you don't understand everything. You may bring someone to translate. Only sign what you have understood."
+  }
+}
+);
+
+// Bereich: Auf dem Amt
+SPRACHE.push(
+{
+  id: "amt-1", area: "amt", title: "Am Infoschalter: Wohin muss ich?",
+  scene: "Infoschalter im Rathaus",
+  intro: {
+    de: "Sie sind im Rathaus und suchen das richtige Zimmer. Am Infoschalter fragen Sie nach dem Weg.",
+    tr: "Belediye binasındasınız ve doğru odayı arıyorsunuz. Danışma masasında yolu soruyorsunuz.",
+    ar: "أنت في مبنى البلدية وتبحث عن الغرفة الصحيحة. تسأل عن الطريق عند مكتب الاستعلامات.",
+    uk: "Ви в ратуші й шукаєте потрібний кабінет. На інформаційній стійці Ви питаєте дорогу.",
+    en: "You are at the town hall looking for the right room. At the information desk you ask the way."
+  },
+  dialog: [
+    { who: "A", name: "Info", de: "Guten Tag! Wie kann ich Ihnen helfen?",
+      ex: { tr: "İyi günler! Size nasıl yardımcı olabilirim?", ar: "نهارك سعيد! كيف يمكنني مساعدتك؟", uk: "Добрий день! Чим можу Вам допомогти?", en: "Hello! How can I help you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag. Ich möchte einen Antrag auf Wohngeld abgeben. Wohin muss ich?",
+      ex: { tr: "Önce ne istediğinizi söyleyin, sonra sorun: „Wohin muss ich?“ = „Nereye gitmem gerekiyor?“", ar: "قل أولاً ماذا تريد، ثم اسأل: „Wohin muss ich?“ = „إلى أين يجب أن أذهب؟“", uk: "Спочатку скажіть, що Вам потрібно, потім запитайте: „Wohin muss ich?“ = „Куди мені йти?“", en: "First say what you want, then ask: „Wohin muss ich?“ = „Where do I have to go?“" } },
+    { who: "A", name: "Info", de: "Haben Sie einen Termin?",
+      ex: { tr: "Randevunuz var mı?", ar: "هل لديك موعد؟", uk: "У Вас є запис?", en: "Do you have an appointment?" } },
+    { who: "B", name: "Sie", de: "Nein, ich habe keinen Termin. Geht das trotzdem?",
+      ex: { tr: "„Geht das trotzdem?“ = „Yine de olur mu?“ Kibar ve kısa bir sorudur.", ar: "„Geht das trotzdem?“ = „هل هذا ممكن رغم ذلك؟“ سؤال قصير ومهذّب.", uk: "„Geht das trotzdem?“ = „А так усе одно можна?“ Це коротке й ввічливе запитання.", en: "„Geht das trotzdem?“ = „Is that still possible?“ A short, polite question." } },
+    { who: "A", name: "Info", de: "Ja. Ziehen Sie bitte eine Wartenummer am Automaten. Dann gehen Sie in den zweiten Stock, Zimmer 214.",
+      ex: { tr: "Evet. Lütfen otomattan bir sıra numarası alın. Sonra ikinci kata, 214 numaralı odaya gidin.", ar: "نعم. خذ من فضلك رقم انتظار من الجهاز. ثم اذهب إلى الطابق الثاني، الغرفة 214.", uk: "Так. Візьміть, будь ласка, номерок в автоматі. Потім ідіть на другий поверх, кабінет 214.", en: "Yes. Please take a waiting number from the machine. Then go to the second floor, room 214." } },
+    { who: "B", name: "Sie", de: "Entschuldigung, welches Zimmer? Können Sie das bitte wiederholen?",
+      ex: { tr: "Bir şeyi anlamadıysanız tekrar sormak tamamen normaldir.", ar: "إذا لم تفهم شيئاً، فمن الطبيعي تماماً أن تطلب الإعادة.", uk: "Якщо Ви щось не зрозуміли, попросити повторити – цілком нормально.", en: "If you didn't understand something, it is completely normal to ask again." } },
+    { who: "A", name: "Info", de: "Zimmer 214. Ihre Nummer erscheint auf dem Bildschirm. Nächstes Mal können Sie auch online einen Termin buchen.",
+      ex: { tr: "214 numaralı oda. Numaranız ekranda görünecek. Bir dahaki sefere internetten de randevu alabilirsiniz.", ar: "الغرفة 214. سيظهر رقمك على الشاشة. في المرة القادمة يمكنك أيضاً حجز موعد عبر الإنترنت.", uk: "Кабінет 214. Ваш номер з'явиться на екрані. Наступного разу можете також записатися онлайн.", en: "Room 214. Your number will appear on the screen. Next time you can also book an appointment online." } }
+  ],
+  phrases: [
+    { de: "Wo bekomme ich eine Wartenummer?", tr: "Sıra numarasını nereden alabilirim?", ar: "من أين أحصل على رقم انتظار؟", uk: "Де можна взяти номерок?", en: "Where do I get a waiting number?" },
+    { de: "In welches Zimmer muss ich gehen?", tr: "Hangi odaya gitmem gerekiyor?", ar: "إلى أي غرفة يجب أن أذهب؟", uk: "До якого кабінету мені треба йти?", en: "Which room do I have to go to?" },
+    { de: "Kann ich den Termin auch online machen?", tr: "Randevuyu internetten de alabilir miyim?", ar: "هل يمكنني حجز الموعد عبر الإنترنت أيضاً؟", uk: "Чи можна записатися також онлайн?", en: "Can I also make the appointment online?" },
+    { de: "Können Sie das bitte wiederholen?", tr: "Bunu tekrar edebilir misiniz, lütfen?", ar: "هل يمكنك أن تكرر ذلك من فضلك؟", uk: "Повторіть, будь ласка.", en: "Could you repeat that, please?" }
+  ],
+  task: {
+    say: "Guten Tag! Was möchten Sie erledigen?",
+    ask: {
+      de: "Sagen Sie: Sie haben keinen Termin. Fragen Sie nach einer Wartenummer.",
+      tr: "Söyleyin: Randevunuz yok. Sıra numarasını sorun.",
+      ar: "قل: ليس لديك موعد. واسأل عن رقم انتظار.",
+      uk: "Скажіть, що у Вас немає запису. Запитайте про номерок.",
+      en: "Say: you don't have an appointment. Ask for a waiting number."
+    },
+    model: "Ich habe keinen Termin. Wo bekomme ich eine Wartenummer?",
+    keys: [["keinen", "kein"], ["nummer"], ["wo", "bekomm", "gibt"]],
+    chips: ["Ich habe", "keinen Termin.", "Wo bekomme ich", "eine Wartenummer?"]
+  },
+  tip: {
+    de: "Viele Ämter arbeiten nur mit Termin. Buchen Sie ihn am besten online auf der Website Ihrer Stadt und bringen Sie die Terminbestätigung mit.",
+    tr: "Birçok resmi daire sadece randevuyla çalışır. Randevuyu en iyisi şehrinizin internet sitesinden alın ve randevu onayını yanınızda getirin.",
+    ar: "كثير من الدوائر الرسمية تعمل بالمواعيد فقط. الأفضل أن تحجز الموعد عبر موقع مدينتك على الإنترنت وأن تُحضر تأكيد الموعد معك.",
+    uk: "Багато установ приймають лише за записом. Найкраще записуйтеся онлайн на сайті Вашого міста й беріть із собою підтвердження запису.",
+    en: "Many offices only work with appointments. It is best to book online on your city's website and bring the appointment confirmation."
+  }
+},
+{
+  id: "amt-2", area: "amt", title: "Die Wohnung anmelden",
+  scene: "Schalter im Bürgeramt",
+  intro: {
+    de: "Sie sind umgezogen. Jetzt melden Sie Ihre neue Wohnung beim Bürgeramt an.",
+    tr: "Taşındınız. Şimdi yeni evinizi nüfus müdürlüğüne (Bürgeramt) kaydettiriyorsunuz.",
+    ar: "لقد انتقلت إلى سكن جديد. الآن تسجّل عنوانك الجديد في مكتب خدمات المواطنين.",
+    uk: "Ви переїхали. Тепер Ви реєструєте нове житло в бюро обслуговування громадян.",
+    en: "You have moved. Now you register your new flat at the citizens' office."
+  },
+  dialog: [
+    { who: "A", name: "Bürgeramt", de: "Guten Tag. Was kann ich für Sie tun?",
+      ex: { tr: "İyi günler. Sizin için ne yapabilirim?", ar: "نهارك سعيد. كيف يمكنني مساعدتك؟", uk: "Добрий день. Чим можу допомогти?", en: "Hello. What can I do for you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag. Ich bin umgezogen und möchte meine neue Wohnung anmelden.",
+      ex: { tr: "„anmelden“ = kaydettirmek. „Ich möchte …“ kibar bir istek ifadesidir.", ar: "„anmelden“ = يسجّل. „Ich möchte …“ = „أودّ …“ طريقة مهذّبة للطلب.", uk: "„anmelden“ = зареєструвати. „Ich möchte …“ – ввічливий спосіб щось попросити.", en: "„anmelden“ = to register. „Ich möchte …“ is a polite way to ask for something." } },
+    { who: "A", name: "Bürgeramt", de: "Gut. Haben Sie Ihren Pass und die Wohnungsgeberbestätigung dabei?",
+      ex: { tr: "Tamam. Pasaportunuz ve ev sahibi onay belgesi (Wohnungsgeberbestätigung) yanınızda mı?", ar: "حسناً. هل معك جواز سفرك وتأكيد المؤجِّر (Wohnungsgeberbestätigung)؟", uk: "Добре. Ви маєте з собою паспорт і підтвердження від орендодавця (Wohnungsgeberbestätigung)?", en: "Good. Do you have your passport and the landlord's confirmation (Wohnungsgeberbestätigung) with you?" } },
+    { who: "B", name: "Sie", de: "Ja, hier sind mein Pass und die Bestätigung von meinem Vermieter.",
+      ex: { tr: "Birden fazla şey verirken „hier sind …“ (çoğul) denir.", ar: "عندما تعطي أكثر من شيء تقول „hier sind …“ (بصيغة الجمع).", uk: "Коли подаєте кілька речей, кажіть „hier sind …“ (множина).", en: "When you hand over more than one thing, say „hier sind …“ (plural)." } },
+    { who: "A", name: "Bürgeramt", de: "Danke. Wann sind Sie eingezogen?",
+      ex: { tr: "Teşekkürler. Ne zaman taşındınız?", ar: "شكراً. متى انتقلت إلى السكن؟", uk: "Дякую. Коли Ви заселилися?", en: "Thank you. When did you move in?" } },
+    { who: "B", name: "Sie", de: "Ich bin am 1. März eingezogen.",
+      ex: { tr: "Tarih için „am“ kullanılır: „am 1. März“ = 1 Mart'ta.", ar: "مع التاريخ نستعمل „am“: „am 1. März“ = في الأول من مارس.", uk: "З датою вживають „am“: „am 1. März“ = 1 березня.", en: "Use „am“ with a date: „am 1. März“ = on 1 March." } },
+    { who: "A", name: "Bürgeramt", de: "In Ordnung. Hier ist Ihre Meldebescheinigung. Bitte bewahren Sie sie gut auf.",
+      ex: { tr: "Tamam. İşte ikamet belgeniz (Meldebescheinigung). Lütfen onu iyi saklayın.", ar: "حسناً. هذه شهادة تسجيل السكن الخاصة بك. احتفظ بها جيداً من فضلك.", uk: "Гаразд. Ось Ваша довідка про реєстрацію місця проживання. Будь ласка, добре її зберігайте.", en: "All right. Here is your registration certificate. Please keep it in a safe place." } }
+  ],
+  phrases: [
+    { de: "Ich möchte meine neue Wohnung anmelden.", tr: "Yeni evimi kaydettirmek istiyorum.", ar: "أريد تسجيل سكني الجديد.", uk: "Я хочу зареєструвати своє нове житло.", en: "I would like to register my new flat." },
+    { de: "Hier ist die Wohnungsgeberbestätigung von meinem Vermieter.", tr: "İşte ev sahibimden aldığım onay belgesi.", ar: "هذا تأكيد المؤجِّر من صاحب السكن.", uk: "Ось підтвердження від мого орендодавця.", en: "Here is the confirmation from my landlord." },
+    { de: "Ich bin am … eingezogen.", tr: "…'da taşındım.", ar: "انتقلت إلى السكن في …", uk: "Я заселився/заселилася …", en: "I moved in on …" },
+    { de: "Kann ich bitte eine Meldebescheinigung bekommen?", tr: "İkamet belgesi alabilir miyim, lütfen?", ar: "هل يمكنني الحصول على شهادة تسجيل السكن من فضلك؟", uk: "Чи можна отримати довідку про реєстрацію, будь ласка?", en: "Can I get a registration certificate, please?" }
+  ],
+  task: {
+    say: "Welche Unterlagen haben Sie mitgebracht?",
+    ask: {
+      de: "Sagen Sie: Sie haben Ihren Pass und die Wohnungsgeberbestätigung dabei.",
+      tr: "Söyleyin: Pasaportunuz ve ev sahibi onay belgesi yanınızda.",
+      ar: "قل: معك جواز سفرك وتأكيد المؤجِّر.",
+      uk: "Скажіть, що маєте з собою паспорт і підтвердження від орендодавця.",
+      en: "Say: you have your passport and the landlord's confirmation with you."
+    },
+    model: "Ich habe meinen Pass und die Wohnungsgeberbestätigung dabei.",
+    keys: [["pass", "ausweis"], ["wohnungsgeber", "bestätigung", "bestaetigung", "vermieter"]],
+    chips: ["Ich habe", "meinen Pass", "und die Wohnungsgeberbestätigung", "dabei."]
+  },
+  tip: {
+    de: "Sie müssen Ihre neue Wohnung innerhalb von 2 Wochen nach dem Einzug anmelden. Die Wohnungsgeberbestätigung bekommen Sie von Ihrem Vermieter.",
+    tr: "Yeni evinizi taşındıktan sonra 2 hafta içinde kaydettirmeniz gerekir. Ev sahibi onay belgesini ev sahibinizden alırsınız.",
+    ar: "يجب أن تسجّل سكنك الجديد خلال أسبوعين من الانتقال إليه. تحصل على تأكيد المؤجِّر من صاحب السكن.",
+    uk: "Нове житло треба зареєструвати протягом 2 тижнів після заселення. Підтвердження від орендодавця Ви отримуєте від свого орендодавця.",
+    en: "You must register your new flat within 2 weeks of moving in. You get the landlord's confirmation from your landlord."
+  }
+},
+{
+  id: "amt-3", area: "amt", title: "Ein Formular verstehen",
+  scene: "Schreibtisch einer Sachbearbeiterin",
+  intro: {
+    de: "Sie bekommen ein Formular, aber nicht alles ist klar. Sie fragen höflich nach.",
+    tr: "Bir form alıyorsunuz ama her şey anlaşılır değil. Kibarca soruyorsunuz.",
+    ar: "تحصل على استمارة، لكن ليس كل شيء واضحاً. فتسأل بأدب.",
+    uk: "Ви отримуєте формуляр, але не все зрозуміло. Ви ввічливо перепитуєте.",
+    en: "You get a form, but not everything is clear. You politely ask."
+  },
+  dialog: [
+    { who: "A", name: "Sachbearbeiterin", de: "Hier ist das Formular. Haben Sie noch Fragen?",
+      ex: { tr: "İşte form. Başka sorunuz var mı?", ar: "هذه هي الاستمارة. هل لديك أسئلة أخرى؟", uk: "Ось формуляр. У Вас є ще запитання?", en: "Here is the form. Do you have any questions?" } },
+    { who: "B", name: "Sie", de: "Ja. Was bedeutet „Familienstand“?",
+      ex: { tr: "„Was bedeutet …?“ = „… ne demek?“ Bilmediğiniz her kelime için kullanabilirsiniz.", ar: "„Was bedeutet …?“ = „ماذا يعني …؟“ تستعملها مع أي كلمة لا تعرفها.", uk: "„Was bedeutet …?“ = „Що означає …?“ Так можна спитати про будь-яке незнайоме слово.", en: "„Was bedeutet …?“ = „What does … mean?“ Use it for any word you don't know." } },
+    { who: "A", name: "Sachbearbeiterin", de: "Das heißt: Sind Sie ledig, verheiratet, geschieden oder verwitwet?",
+      ex: { tr: "Yani: Bekâr mısınız, evli mi, boşanmış mı, yoksa dul mu?", ar: "يعني: هل أنت أعزب، متزوج، مطلّق أم أرمل؟", uk: "Тобто: Ви неодружені, одружені, розлучені чи вдівець/вдова?", en: "That means: are you single, married, divorced or widowed?" } },
+    { who: "B", name: "Sie", de: "Ich verstehe. Und wo muss ich unterschreiben?",
+      ex: { tr: "„unterschreiben“ = imzalamak. Yanlış yeri imzalamamak için sormak iyidir.", ar: "„unterschreiben“ = يوقّع. من الجيد أن تسأل حتى لا توقّع في المكان الخطأ.", uk: "„unterschreiben“ = підписати. Краще запитати, щоб не підписати не там.", en: "„unterschreiben“ = to sign. It is good to ask so you don't sign in the wrong place." } },
+    { who: "A", name: "Sachbearbeiterin", de: "Hier unten, neben Ort und Datum.",
+      ex: { tr: "Burada, aşağıda, yer ve tarihin yanında.", ar: "هنا في الأسفل، بجانب المكان والتاريخ.", uk: "Тут унизу, поруч із місцем і датою.", en: "Down here, next to place and date." } },
+    { who: "B", name: "Sie", de: "Bis wann muss ich das Formular abgeben?",
+      ex: { tr: "„Bis wann?“ = „Ne zamana kadar?“ Son tarihi (Frist) böyle sorarsınız.", ar: "„Bis wann?“ = „حتى متى؟“ هكذا تسأل عن الموعد النهائي (Frist).", uk: "„Bis wann?“ = „До якого часу?“ Так питають про кінцевий термін (Frist).", en: "„Bis wann?“ = „By when?“ This is how you ask about the deadline (Frist)." } },
+    { who: "A", name: "Sachbearbeiterin", de: "Bitte geben Sie es bis zum 15. Mai ab. Das ist die Frist.",
+      ex: { tr: "Lütfen 15 Mayıs'a kadar teslim edin. Son tarih budur.", ar: "من فضلك سلّمها حتى 15 مايو. هذا هو الموعد النهائي.", uk: "Будь ласка, здайте його до 15 травня. Це кінцевий термін.", en: "Please hand it in by 15 May. That is the deadline." } }
+  ],
+  phrases: [
+    { de: "Was bedeutet dieses Wort?", tr: "Bu kelime ne demek?", ar: "ماذا تعني هذه الكلمة؟", uk: "Що означає це слово?", en: "What does this word mean?" },
+    { de: "Wo muss ich unterschreiben?", tr: "Nereyi imzalamam gerekiyor?", ar: "أين يجب أن أوقّع؟", uk: "Де мені треба підписати?", en: "Where do I have to sign?" },
+    { de: "Bis wann muss ich das Formular abgeben?", tr: "Formu ne zamana kadar teslim etmem gerekiyor?", ar: "حتى متى يجب أن أسلّم الاستمارة؟", uk: "До якого часу треба здати формуляр?", en: "By when do I have to hand in the form?" },
+    { de: "Können Sie mir beim Ausfüllen helfen?", tr: "Formu doldurmama yardım edebilir misiniz?", ar: "هل يمكنك مساعدتي في تعبئة الاستمارة؟", uk: "Чи можете Ви допомогти мені заповнити формуляр?", en: "Can you help me fill it in?" }
+  ],
+  task: {
+    say: "Bitte füllen Sie das Formular aus und unterschreiben Sie.",
+    ask: {
+      de: "Fragen Sie: Wo müssen Sie unterschreiben? Und bis wann ist die Frist?",
+      tr: "Sorun: Nereyi imzalamanız gerekiyor? Ve son tarih ne zaman?",
+      ar: "اسأل: أين يجب أن توقّع؟ وما هو الموعد النهائي؟",
+      uk: "Запитайте: де Вам треба підписати? І до якого часу термін?",
+      en: "Ask: where do you have to sign? And when is the deadline?"
+    },
+    model: "Wo muss ich unterschreiben? Und bis wann ist die Frist?",
+    keys: [["wo"], ["unterschreib", "unterschrift"], ["bis wann", "frist", "wann"]],
+    chips: ["Wo muss ich", "unterschreiben?", "Und bis wann", "ist die Frist?"]
+  },
+  tip: {
+    de: "Halten Sie Fristen immer ein. Wenn Sie es nicht schaffen, schreiben Sie dem Amt vor dem Ende der Frist und bitten Sie um mehr Zeit.",
+    tr: "Son tarihlere her zaman uyun. Yetiştiremeyecekseniz, süre bitmeden daireye yazın ve ek süre isteyin.",
+    ar: "التزم دائماً بالمواعيد النهائية. إذا لم تستطع، فاكتب إلى الدائرة قبل انتهاء المهلة واطلب وقتاً إضافياً.",
+    uk: "Завжди дотримуйтеся термінів. Якщо не встигаєте, напишіть до установи ще до кінця терміну й попросіть більше часу.",
+    en: "Always meet deadlines. If you can't make it, write to the office before the deadline ends and ask for more time."
+  }
+},
+{
+  id: "amt-4", area: "amt", title: "Unterlagen nachreichen",
+  scene: "Eingangszone im Jobcenter",
+  intro: {
+    de: "Sie haben einen Brief vom Jobcenter bekommen. Es fehlen noch Unterlagen. Sie bringen sie vorbei.",
+    tr: "Jobcenter'dan bir mektup aldınız. Bazı belgeler eksik. Onları götürüp teslim ediyorsunuz.",
+    ar: "وصلتك رسالة من مركز التوظيف (Jobcenter). بعض الأوراق ما زالت ناقصة. فتذهب لتسليمها.",
+    uk: "Ви отримали лист від джобцентру. Бракує ще деяких документів. Ви їх приносите.",
+    en: "You got a letter from the job centre. Some documents are still missing. You bring them in."
+  },
+  dialog: [
+    { who: "A", name: "Empfang", de: "Guten Tag. Was kann ich für Sie tun?",
+      ex: { tr: "İyi günler. Sizin için ne yapabilirim?", ar: "نهارك سعيد. كيف يمكنني مساعدتك؟", uk: "Добрий день. Чим можу допомогти?", en: "Hello. What can I do for you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag. Ich habe einen Brief bekommen. Ich soll Unterlagen nachreichen.",
+      ex: { tr: "„nachreichen“ = eksik belgeleri sonradan teslim etmek. Mektubu da gösterin.", ar: "„nachreichen“ = تسليم الأوراق الناقصة لاحقاً. أظهر الرسالة أيضاً.", uk: "„nachreichen“ = донести документи пізніше. Покажіть також лист.", en: "„nachreichen“ = to hand in missing documents later. Show the letter too." } },
+    { who: "A", name: "Empfang", de: "Welche Unterlagen fehlen denn?",
+      ex: { tr: "Hangi belgeler eksik?", ar: "ما هي الأوراق الناقصة؟", uk: "Яких документів бракує?", en: "Which documents are missing?" } },
+    { who: "B", name: "Sie", de: "Meine Kontoauszüge und der Mietvertrag. Hier sind die Kopien.",
+      ex: { tr: "Sadece kopya verin, asıllarını (Originale) kendinizde tutun.", ar: "أعطِ النسخ فقط واحتفظ بالأصول (Originale) لنفسك.", uk: "Віддавайте лише копії, оригінали (Originale) залишайте собі.", en: "Only hand in copies and keep the originals (Originale)." } },
+    { who: "A", name: "Empfang", de: "Danke. Ich gebe die Unterlagen an Ihre Sachbearbeiterin weiter.",
+      ex: { tr: "Teşekkürler. Belgeleri sizin dosyanıza bakan memura ileteceğim.", ar: "شكراً. سأحوّل الأوراق إلى الموظفة المسؤولة عن ملفك.", uk: "Дякую. Я передам документи Вашій відповідальній працівниці.", en: "Thank you. I will pass the documents on to your caseworker." } },
+    { who: "B", name: "Sie", de: "Kann ich bitte eine Eingangsbestätigung bekommen?",
+      ex: { tr: "„Eingangsbestätigung“ = teslim alındı belgesi. Belgeleri verdiğinizi kanıtlar.", ar: "„Eingangsbestätigung“ = إيصال استلام. يثبت أنك سلّمت الأوراق.", uk: "„Eingangsbestätigung“ = підтвердження отримання. Воно доводить, що Ви здали документи.", en: "„Eingangsbestätigung“ = confirmation of receipt. It proves that you handed in the documents." } },
+    { who: "A", name: "Empfang", de: "Ja, natürlich. Hier ist Ihre Bestätigung mit Datum und Stempel.",
+      ex: { tr: "Evet, tabii. İşte tarihli ve kaşeli onay belgeniz.", ar: "نعم، طبعاً. هذا إيصالك مع التاريخ والختم.", uk: "Так, звісно. Ось Ваше підтвердження з датою та печаткою.", en: "Yes, of course. Here is your confirmation with date and stamp." } }
+  ],
+  phrases: [
+    { de: "Ich habe einen Brief bekommen. Was muss ich tun?", tr: "Bir mektup aldım. Ne yapmam gerekiyor?", ar: "وصلتني رسالة. ماذا يجب أن أفعل؟", uk: "Я отримав/отримала лист. Що мені робити?", en: "I received a letter. What do I have to do?" },
+    { de: "Ich möchte Unterlagen nachreichen.", tr: "Eksik belgeleri teslim etmek istiyorum.", ar: "أريد تسليم أوراق ناقصة.", uk: "Я хочу донести документи.", en: "I would like to hand in missing documents." },
+    { de: "Hier sind die Kopien. Die Originale behalte ich.", tr: "İşte kopyalar. Asılları bende kalıyor.", ar: "هذه هي النسخ. أحتفظ بالأصول.", uk: "Ось копії. Оригінали я залишаю собі.", en: "Here are the copies. I'll keep the originals." },
+    { de: "Kann ich bitte eine Eingangsbestätigung bekommen?", tr: "Teslim alındı belgesi alabilir miyim, lütfen?", ar: "هل يمكنني الحصول على إيصال استلام من فضلك؟", uk: "Чи можна отримати підтвердження отримання, будь ласка?", en: "Can I get a confirmation of receipt, please?" }
+  ],
+  task: {
+    say: "Ich nehme die Unterlagen. Brauchen Sie noch etwas?",
+    ask: {
+      de: "Bitten Sie höflich um eine Eingangsbestätigung.",
+      tr: "Kibarca bir teslim alındı belgesi isteyin.",
+      ar: "اطلب بأدب إيصال استلام.",
+      uk: "Ввічливо попросіть підтвердження отримання.",
+      en: "Politely ask for a confirmation of receipt."
+    },
+    model: "Ja, ich hätte gern eine Eingangsbestätigung, bitte.",
+    keys: [["bestätigung", "bestaetigung", "bestätigen", "bestaetigen", "quittung", "stempel"], ["bitte", "hätte gern", "haette gern", "möchte", "moechte", "kann ich", "könnte", "koennte"]],
+    chips: ["Ja,", "ich hätte gern", "eine Eingangsbestätigung,", "bitte."]
+  },
+  tip: {
+    de: "Geben Sie nur Kopien ab und behalten Sie die Originale. Lassen Sie sich die Abgabe mit Datum und Stempel bestätigen – so können Sie zeigen, dass Sie die Frist eingehalten haben.",
+    tr: "Sadece kopya verin, asıllarını saklayın. Teslimi tarih ve kaşeyle onaylatın – böylece süreye uyduğunuzu gösterebilirsiniz.",
+    ar: "سلّم النسخ فقط واحتفظ بالأصول. واطلب تأكيد التسليم بالتاريخ والختم، فبذلك تستطيع أن تثبت أنك التزمت بالمهلة.",
+    uk: "Віддавайте лише копії, а оригінали залишайте собі. Попросіть підтвердити здачу датою та печаткою – так Ви зможете довести, що дотрималися терміну.",
+    en: "Only hand in copies and keep the originals. Get the submission confirmed with date and stamp – that way you can show that you met the deadline."
+  }
+}
+);
+
+// Bereich: Vorstellungsgespräch
+SPRACHE.push(
+{
+  id: "job-1", area: "job", title: "Begrüßung und sich vorstellen",
+  scene: "Büro der Personalabteilung in einem Lager",
+  intro: {
+    de: "Sie haben ein Vorstellungsgespräch. Sie begrüßen die Person und stellen sich kurz vor.",
+    tr: "Bir iş görüşmeniz var. Karşınızdaki kişiyi selamlıyor ve kendinizi kısaca tanıtıyorsunuz.",
+    ar: "عندك مقابلة عمل. تُحيّي الشخص وتعرّف بنفسك باختصار.",
+    uk: "У Вас співбесіда. Ви вітаєтеся й коротко розповідаєте про себе.",
+    en: "You have a job interview. You greet the person and briefly introduce yourself."
+  },
+  dialog: [
+    { who: "A", name: "Personalleiterin", de: "Guten Tag! Schön, dass Sie da sind. Bitte nehmen Sie Platz.",
+      ex: { tr: "İyi günler! Geldiğinize sevindim. Lütfen oturun.", ar: "مرحباً! يسعدني حضورك. تفضّل بالجلوس.", uk: "Добрий день! Рада, що Ви прийшли. Сідайте, будь ласка.", en: "Hello! Nice that you're here. Please take a seat." } },
+    { who: "B", name: "Sie", de: "Guten Tag. Vielen Dank für die Einladung.",
+      ex: { tr: "Davet için teşekkür etmek kibar ve iyi bir başlangıçtır.", ar: "الشكر على الدعوة بداية مهذّبة وجيدة للمقابلة.", uk: "Подякувати за запрошення — ввічливий і гарний початок розмови.", en: "Thanking them for the invitation is a polite, good start." } },
+    { who: "A", name: "Personalleiterin", de: "Haben Sie uns gut gefunden?",
+      ex: { tr: "Bizi kolayca bulabildiniz mi?", ar: "هل وجدت المكان بسهولة؟", uk: "Ви легко нас знайшли?", en: "Did you find us easily?" } },
+    { who: "B", name: "Sie", de: "Ja, danke. Ich bin mit dem Bus gekommen.",
+      ex: { tr: "Bu kısa bir sohbet sorusudur. Kısa ve samimi cevap vermeniz yeterli.", ar: "هذا سؤال للدردشة فقط. يكفي جواب قصير ولطيف.", uk: "Це просто невимушене запитання. Досить короткої дружньої відповіді.", en: "This is just small talk. A short, friendly answer is enough." } },
+    { who: "A", name: "Personalleiterin", de: "Erzählen Sie bitte etwas über sich.",
+      ex: { tr: "Lütfen biraz kendinizden bahsedin.", ar: "حدّثني قليلاً عن نفسك من فضلك.", uk: "Розкажіть, будь ласка, трохи про себе.", en: "Please tell me a little about yourself." } },
+    { who: "B", name: "Sie", de: "Gern. Mein Name ist Amal Haddad. Ich bin 32 Jahre alt und wohne seit zwei Jahren in Deutschland.",
+      ex: { tr: "Adınızı, yaşınızı ve ne zamandır Almanya'da yaşadığınızı söyleyin. „seit zwei Jahren“ = iki yıldır.", ar: "اذكر اسمك وعمرك ومنذ متى تعيش في ألمانيا. „seit zwei Jahren“ = منذ سنتين.", uk: "Назвіть ім'я, вік і як довго живете в Німеччині. „seit zwei Jahren“ = уже два роки.", en: "Say your name, your age and how long you have lived in Germany. „seit zwei Jahren“ = for two years." } },
+    { who: "A", name: "Personalleiterin", de: "Sehr schön. Dann sprechen wir jetzt über die Stelle.",
+      ex: { tr: "Çok güzel. O zaman şimdi pozisyon hakkında konuşalım.", ar: "جميل جداً. لنتحدّث الآن عن الوظيفة.", uk: "Дуже добре. Тоді тепер поговоримо про посаду.", en: "Very good. Then let's talk about the position now." } }
+  ],
+  phrases: [
+    { de: "Vielen Dank für die Einladung.", tr: "Davetiniz için çok teşekkür ederim.", ar: "شكراً جزيلاً على الدعوة.", uk: "Щиро дякую за запрошення.", en: "Thank you very much for the invitation." },
+    { de: "Mein Name ist … Ich komme aus …", tr: "Adım … …'dan geliyorum.", ar: "اسمي … أنا من …", uk: "Мене звати … Я з …", en: "My name is … I come from …" },
+    { de: "Ich wohne seit … Jahren in Deutschland.", tr: "… yıldır Almanya'da yaşıyorum.", ar: "أعيش في ألمانيا منذ … سنوات.", uk: "Я живу в Німеччині вже … років.", en: "I have lived in Germany for … years." },
+    { de: "Ich habe mich auf die Stelle als … beworben.", tr: "… pozisyonu için başvurdum.", ar: "تقدّمت لوظيفة …", uk: "Я подавав(-ла) заявку на посаду …", en: "I applied for the position as …" }
+  ],
+  task: {
+    say: "Guten Tag! Bitte stellen Sie sich kurz vor.",
+    ask: {
+      de: "Sagen Sie Ihren Namen (Sara Ahmadi) und dass Sie seit drei Jahren in Deutschland wohnen.",
+      tr: "Adınızı (Sara Ahmadi) ve üç yıldır Almanya'da yaşadığınızı söyleyin.",
+      ar: "قل اسمك (سارة أحمدي) وأنك تعيش في ألمانيا منذ ثلاث سنوات.",
+      uk: "Назвіть своє ім'я (Сара Ахмаді) і скажіть, що живете в Німеччині вже три роки.",
+      en: "Say your name (Sara Ahmadi) and that you have lived in Germany for three years."
+    },
+    model: "Mein Name ist Sara Ahmadi. Ich wohne seit drei Jahren in Deutschland.",
+    keys: [["name", "heiße", "heisse", "bin sara"], ["ahmadi", "sara"], ["seit"], ["drei", "3"], ["jahr"], ["deutschland"]],
+    chips: ["Mein Name ist", "Sara Ahmadi.", "Ich wohne seit", "drei Jahren", "in Deutschland."]
+  },
+  tip: {
+    de: "Kommen Sie etwa 10 Minuten zu früh. Schalten Sie das Handy aus und schauen Sie Ihr Gegenüber bei der Begrüßung freundlich an.",
+    tr: "Yaklaşık 10 dakika erken gelin. Telefonunuzu kapatın ve selamlaşırken karşınızdaki kişiye güler yüzle bakın.",
+    ar: "احضر قبل الموعد بنحو 10 دقائق. أطفئ هاتفك وانظر إلى الشخص بلطف عند التحية.",
+    uk: "Приходьте приблизно на 10 хвилин раніше. Вимкніть телефон і під час привітання привітно дивіться співрозмовникові в очі.",
+    en: "Arrive about 10 minutes early. Switch off your phone and look at the other person in a friendly way when you greet them."
+  }
+},
+{
+  id: "job-2", area: "job", title: "Erfahrung und Stärken nennen",
+  scene: "Vorstellungsgespräch in einem Pflegeheim",
+  intro: {
+    de: "Im Gespräch fragt man nach Ihrer Erfahrung. Sie erzählen, was Sie schon gemacht haben und was Sie gut können.",
+    tr: "Görüşmede deneyiminiz sorulur. Daha önce neler yaptığınızı ve neyi iyi yaptığınızı anlatırsınız.",
+    ar: "في المقابلة يسألونك عن خبرتك. تحكي ما عملته من قبل وما تجيده.",
+    uk: "На співбесіді питають про Ваш досвід. Ви розповідаєте, що вже робили і що добре вмієте.",
+    en: "In the interview they ask about your experience. You say what you have done and what you are good at."
+  },
+  dialog: [
+    { who: "A", name: "Heimleiter", de: "Welche Berufserfahrung haben Sie?",
+      ex: { tr: "Ne tür iş deneyiminiz var?", ar: "ما خبرتك المهنية؟", uk: "Який у Вас досвід роботи?", en: "What work experience do you have?" } },
+    { who: "B", name: "Sie", de: "Ich habe vier Jahre in meinem Heimatland als Pflegehelferin gearbeitet.",
+      ex: { tr: "Geçmişi anlatmak için Perfekt kullanılır: „habe … gearbeitet“ = çalıştım.", ar: "للحديث عن الماضي نستخدم صيغة Perfekt: „habe … gearbeitet“ = عملتُ.", uk: "Про минуле говорять у Perfekt: „habe … gearbeitet“ = я працювала.", en: "Use the Perfekt for the past: „habe … gearbeitet“ = I worked." } },
+    { who: "A", name: "Heimleiter", de: "Und haben Sie auch in Deutschland schon gearbeitet?",
+      ex: { tr: "Almanya'da da çalıştınız mı?", ar: "وهل عملت في ألمانيا أيضاً؟", uk: "А в Німеччині Ви вже працювали?", en: "And have you already worked in Germany too?" } },
+    { who: "B", name: "Sie", de: "Ja, ich habe hier ein Praktikum in einem Pflegeheim gemacht. Das hat mir sehr gefallen.",
+      ex: { tr: "Almanya'daki bir staj çok değerlidir. „Das hat mir gefallen“ = Bu hoşuma gitti.", ar: "التدريب العملي في ألمانيا له قيمة كبيرة. „Das hat mir gefallen“ = أعجبني ذلك.", uk: "Практика в Німеччині дуже цінується. „Das hat mir gefallen“ = Мені це сподобалося.", en: "An internship in Germany is very valuable. „Das hat mir gefallen“ = I liked it." } },
+    { who: "A", name: "Heimleiter", de: "Was sind Ihre Stärken?",
+      ex: { tr: "Güçlü yönleriniz nelerdir?", ar: "ما نقاط قوّتك؟", uk: "Які Ваші сильні сторони?", en: "What are your strengths?" } },
+    { who: "B", name: "Sie", de: "Ich bin zuverlässig und geduldig. Ich arbeite auch gern im Team.",
+      ex: { tr: "„Ich bin …“ + sıfat ile güçlü yönlerinizi söyleyin: zuverlässig = güvenilir, geduldig = sabırlı.", ar: "اذكر نقاط قوّتك بـ „Ich bin …“ + صفة: zuverlässig = يُعتمد عليه، geduldig = صبور.", uk: "Назвіть сильні сторони так: „Ich bin …“ + прикметник: zuverlässig = надійна, geduldig = терпляча.", en: "Name strengths with „Ich bin …“ + adjective: zuverlässig = reliable, geduldig = patient." } },
+    { who: "A", name: "Heimleiter", de: "Das passt gut. Geduld ist in der Pflege sehr wichtig.",
+      ex: { tr: "Bu çok uygun. Bakım işinde sabır çok önemlidir.", ar: "هذا مناسب جداً. الصبر مهمّ جداً في التمريض والرعاية.", uk: "Це добре підходить. У догляді терпіння дуже важливе.", en: "That fits well. Patience is very important in care work." } }
+  ],
+  phrases: [
+    { de: "Ich habe … Jahre als … gearbeitet.", tr: "… yıl … olarak çalıştım.", ar: "عملتُ … سنوات بوظيفة …", uk: "Я … років працював(-ла) як …", en: "I worked as … for … years." },
+    { de: "Ich habe ein Praktikum in … gemacht.", tr: "…'da staj yaptım.", ar: "قمتُ بتدريب عملي في …", uk: "Я проходив(-ла) практику в …", en: "I did an internship at …" },
+    { de: "Ich bin zuverlässig, pünktlich und freundlich.", tr: "Güvenilir, dakik ve güler yüzlüyüm.", ar: "أنا شخص يُعتمد عليه، ملتزم بالمواعيد ولطيف.", uk: "Я надійний(-на), пунктуальний(-на) і привітний(-на).", en: "I am reliable, punctual and friendly." },
+    { de: "Ich lerne schnell und arbeite gern im Team.", tr: "Çabuk öğrenirim ve ekip içinde çalışmayı severim.", ar: "أتعلّم بسرعة وأحبّ العمل ضمن فريق.", uk: "Я швидко навчаюся й люблю працювати в команді.", en: "I learn quickly and like working in a team." }
+  ],
+  task: {
+    say: "Was sind Ihre Stärken?",
+    ask: {
+      de: "Sagen Sie: Sie sind pünktlich und arbeiten gern im Team.",
+      tr: "Söyleyin: Dakiksiniz ve ekip içinde çalışmayı seviyorsunuz.",
+      ar: "قل: أنت ملتزم بالمواعيد وتحبّ العمل ضمن فريق.",
+      uk: "Скажіть: Ви пунктуальні й любите працювати в команді.",
+      en: "Say: you are punctual and like working in a team."
+    },
+    model: "Ich bin pünktlich und arbeite gern im Team.",
+    keys: [["pünktlich", "puenktlich", "punktlich"], ["arbeite", "arbeiten"], ["gern"], ["team"]],
+    chips: ["Ich bin", "pünktlich", "und arbeite gern", "im Team."]
+  },
+  tip: {
+    de: "Nennen Sie zu jeder Stärke ein kurzes Beispiel. Bringen Sie Zeugnisse und Bescheinigungen mit, auch aus Ihrem Heimatland – am besten mit deutscher Übersetzung.",
+    tr: "Her güçlü yönünüz için kısa bir örnek verin. Belgelerinizi ve sertifikalarınızı, memleketinizden olanları da, getirin – en iyisi Almanca tercümesiyle.",
+    ar: "أعطِ مثالاً قصيراً لكل نقطة قوّة. أحضر شهاداتك ووثائقك، حتى تلك التي من بلدك – ويُفضّل مع ترجمة ألمانية.",
+    uk: "До кожної сильної сторони наведіть короткий приклад. Візьміть із собою свідоцтва й довідки, також із батьківщини, – найкраще з перекладом німецькою.",
+    en: "Give a short example for each strength. Bring your certificates and references, also from your home country – ideally with a German translation."
+  }
+},
+{
+  id: "job-3", area: "job", title: "Arbeitszeit und Lohn klären",
+  scene: "Vorstellungsgespräch in einem Lager",
+  intro: {
+    de: "Jetzt geht es um Arbeitszeit, Schichten und Lohn. Sie fragen nach und sagen, was für Sie passt.",
+    tr: "Şimdi sıra çalışma saatleri, vardiyalar ve ücrette. Soru sorar ve size neyin uyduğunu söylersiniz.",
+    ar: "الآن الحديث عن ساعات العمل والمناوبات والأجر. تسأل وتقول ما يناسبك.",
+    uk: "Тепер мова про робочий час, зміни й зарплату. Ви ставите запитання й кажете, що Вам підходить.",
+    en: "Now it's about working hours, shifts and pay. You ask questions and say what suits you."
+  },
+  dialog: [
+    { who: "A", name: "Schichtleiter", de: "Bei uns gibt es Frühschicht und Spätschicht. Ist das für Sie in Ordnung?",
+      ex: { tr: "Bizde sabah vardiyası ve akşam vardiyası var. Bu sizin için uygun mu?", ar: "عندنا مناوبة صباحية ومناوبة مسائية. هل هذا مناسب لك؟", uk: "У нас є ранкова й вечірня зміни. Вам це підходить?", en: "We have an early shift and a late shift. Is that okay for you?" } },
+    { who: "B", name: "Sie", de: "Ja, das ist kein Problem. Ich kann früh und spät arbeiten.",
+      ex: { tr: "Esnek olduğunuzu göstermek işverenin hoşuna gider.", ar: "إظهار المرونة يترك انطباعاً جيداً عند صاحب العمل.", uk: "Гнучкість у графіку роботодавці дуже цінують.", en: "Showing flexibility makes a good impression on the employer." } },
+    { who: "A", name: "Schichtleiter", de: "Möchten Sie in Vollzeit oder in Teilzeit arbeiten?",
+      ex: { tr: "Tam zamanlı mı yoksa yarı zamanlı mı çalışmak istersiniz?", ar: "هل تريد العمل بدوام كامل أم بدوام جزئي؟", uk: "Ви хочете працювати на повну ставку чи неповний робочий день?", en: "Would you like to work full-time or part-time?" } },
+    { who: "B", name: "Sie", de: "Am liebsten in Vollzeit, also 40 Stunden pro Woche.",
+      ex: { tr: "„Vollzeit“ genelde haftada 38–40 saattir, „Teilzeit“ daha azdır.", ar: "„Vollzeit“ عادةً 38–40 ساعة في الأسبوع، و„Teilzeit“ أقلّ من ذلك.", uk: "„Vollzeit“ — це зазвичай 38–40 годин на тиждень, „Teilzeit“ — менше.", en: "„Vollzeit“ is usually 38–40 hours a week, „Teilzeit“ is fewer." } },
+    { who: "A", name: "Schichtleiter", de: "Gut. Die ersten sechs Monate sind Probezeit.",
+      ex: { tr: "Güzel. İlk altı ay deneme süresidir.", ar: "حسناً. الأشهر الستة الأولى فترة تجربة.", uk: "Добре. Перші шість місяців — випробувальний термін.", en: "Good. The first six months are a probation period." } },
+    { who: "B", name: "Sie", de: "Verstehe. Darf ich fragen, wie hoch der Stundenlohn ist?",
+      ex: { tr: "„Darf ich fragen …?“ ile ücreti kibarca sorabilirsiniz.", ar: "بعبارة „Darf ich fragen …?“ تسأل عن الأجر بأدب.", uk: "Із „Darf ich fragen …?“ можна ввічливо запитати про оплату.", en: "With „Darf ich fragen …?“ you can ask about pay politely." } },
+    { who: "A", name: "Schichtleiter", de: "Am Anfang zahlen wir 15 Euro brutto pro Stunde.",
+      ex: { tr: "Başlangıçta saat başına brüt 15 euro ödüyoruz.", ar: "في البداية ندفع 15 يورو إجمالي في الساعة.", uk: "Спочатку ми платимо 15 євро брутто за годину.", en: "At the start we pay 15 euros gross per hour." } }
+  ],
+  phrases: [
+    { de: "Wie sind die Arbeitszeiten?", tr: "Çalışma saatleri nasıl?", ar: "ما هي ساعات العمل؟", uk: "Який робочий графік?", en: "What are the working hours?" },
+    { de: "Ich möchte gern in Teilzeit arbeiten.", tr: "Yarı zamanlı çalışmak istiyorum.", ar: "أودّ العمل بدوام جزئي.", uk: "Я хотів(-ла) би працювати неповний робочий день.", en: "I would like to work part-time." },
+    { de: "Wie lange dauert die Probezeit?", tr: "Deneme süresi ne kadar sürüyor?", ar: "كم تستمرّ فترة التجربة؟", uk: "Скільки триває випробувальний термін?", en: "How long is the probation period?" },
+    { de: "Wie hoch ist der Lohn pro Stunde?", tr: "Saatlik ücret ne kadar?", ar: "كم الأجر في الساعة؟", uk: "Яка оплата за годину?", en: "How much is the pay per hour?" }
+  ],
+  task: {
+    say: "Möchten Sie in Vollzeit oder in Teilzeit arbeiten?",
+    ask: {
+      de: "Antworten Sie: Sie möchten in Teilzeit arbeiten, 20 Stunden pro Woche.",
+      tr: "Cevap verin: Haftada 20 saat, yarı zamanlı çalışmak istiyorsunuz.",
+      ar: "أجب: تريد العمل بدوام جزئي، 20 ساعة في الأسبوع.",
+      uk: "Дайте відповідь: Ви хочете працювати неповний день, 20 годин на тиждень.",
+      en: "Answer: you want to work part-time, 20 hours a week."
+    },
+    model: "Ich möchte in Teilzeit arbeiten, 20 Stunden pro Woche.",
+    keys: [["möchte", "moechte", "würde", "wuerde", "will"], ["teilzeit"], ["20", "zwanzig"], ["stunde"], ["woche"]],
+    chips: ["Ich möchte", "in Teilzeit arbeiten,", "20 Stunden", "pro Woche."]
+  },
+  tip: {
+    de: "Brutto ist der Lohn vor Steuern und Abgaben, netto ist das Geld auf Ihrem Konto. Die Probezeit dauert höchstens sechs Monate. Lassen Sie sich Lohn und Arbeitszeit im Arbeitsvertrag schriftlich geben.",
+    tr: "Brüt, vergi ve kesintilerden önceki ücrettir; net, hesabınıza yatan paradır. Deneme süresi en fazla altı ay sürer. Ücreti ve çalışma saatlerini iş sözleşmesinde yazılı olarak isteyin.",
+    ar: "الأجر الإجمالي (brutto) هو قبل الضرائب والاقتطاعات، والصافي (netto) هو المال الذي يصل إلى حسابك. فترة التجربة لا تتجاوز ستة أشهر. اطلب أن يُكتب الأجر وساعات العمل في عقد العمل.",
+    uk: "Брутто — це зарплата до податків і внесків, нетто — гроші, які надходять на Ваш рахунок. Випробувальний термін триває не більше шести місяців. Попросіть зазначити зарплату й робочий час у трудовому договорі.",
+    en: "Gross is the pay before taxes and contributions, net is the money in your account. The probation period lasts at most six months. Ask for pay and working hours in writing in your employment contract."
+  }
+},
+{
+  id: "job-4", area: "job", title: "Eigene Fragen und Abschied",
+  scene: "Ende eines Vorstellungsgesprächs in einem Supermarkt",
+  intro: {
+    de: "Am Ende dürfen Sie selbst Fragen stellen. Danach bedanken Sie sich und verabschieden sich.",
+    tr: "Sonunda siz de soru sorabilirsiniz. Ardından teşekkür eder ve vedalaşırsınız.",
+    ar: "في النهاية يمكنك أن تطرح أسئلتك. بعد ذلك تشكرهم وتودّعهم.",
+    uk: "Наприкінці Ви можете поставити власні запитання. Потім Ви дякуєте й прощаєтеся.",
+    en: "At the end you may ask your own questions. Then you say thank you and goodbye."
+  },
+  dialog: [
+    { who: "A", name: "Filialleiterin", de: "Haben Sie noch Fragen an uns?",
+      ex: { tr: "Bize sormak istediğiniz başka bir şey var mı?", ar: "هل لديك أسئلة أخرى لنا؟", uk: "У Вас є ще запитання до нас?", en: "Do you have any questions for us?" } },
+    { who: "B", name: "Sie", de: "Ja, gern. Wie läuft die Einarbeitung?",
+      ex: { tr: "Soru sormak ilgi gösterir. „Einarbeitung“ = işe alıştırma, işin öğretilmesi.", ar: "طرح الأسئلة يُظهر اهتمامك. „Einarbeitung“ = فترة التعريف بالعمل وتعلّمه.", uk: "Запитання показують Вашу зацікавленість. „Einarbeitung“ = введення в роботу, навчання на місці.", en: "Asking questions shows interest. „Einarbeitung“ = training period for a new job." } },
+    { who: "A", name: "Filialleiterin", de: "In den ersten zwei Wochen arbeitet eine Kollegin mit Ihnen und zeigt Ihnen alles.",
+      ex: { tr: "İlk iki hafta bir iş arkadaşınız sizinle çalışır ve size her şeyi gösterir.", ar: "في الأسبوعين الأولين تعمل معك زميلة وتريك كل شيء.", uk: "Перші два тижні з Вами працюватиме колега й усе покаже.", en: "For the first two weeks a colleague works with you and shows you everything." } },
+    { who: "B", name: "Sie", de: "Das klingt gut. Wann bekomme ich eine Rückmeldung von Ihnen?",
+      ex: { tr: "„Rückmeldung“ = geri dönüş, cevap. Böylece ne zaman haber bekleyeceğinizi bilirsiniz.", ar: "„Rückmeldung“ = ردّ. هكذا تعرف متى تنتظر الجواب.", uk: "„Rückmeldung“ = відповідь, зворотний зв'язок. Так Ви знатимете, коли чекати новин.", en: "„Rückmeldung“ = feedback, an answer. Then you know when to expect news." } },
+    { who: "A", name: "Filialleiterin", de: "Wir melden uns bis Ende nächster Woche bei Ihnen.",
+      ex: { tr: "Önümüzdeki haftanın sonuna kadar size haber vereceğiz.", ar: "سنتواصل معك حتى نهاية الأسبوع القادم.", uk: "Ми зв'яжемося з Вами до кінця наступного тижня.", en: "We will get back to you by the end of next week." } },
+    { who: "B", name: "Sie", de: "Vielen Dank für das Gespräch. Ich freue mich auf Ihre Antwort.",
+      ex: { tr: "Görüşmenin sonunda teşekkür etmek önemlidir. „Ich freue mich auf …“ = … için sabırsızlanıyorum.", ar: "الشكر في نهاية المقابلة مهمّ. „Ich freue mich auf …“ = أتطلّع إلى …", uk: "Наприкінці важливо подякувати. „Ich freue mich auf …“ = Я з радістю чекаю …", en: "Thanking them at the end is important. „Ich freue mich auf …“ = I look forward to …" } },
+    { who: "A", name: "Filialleiterin", de: "Gern. Auf Wiedersehen und noch einen schönen Tag!",
+      ex: { tr: "Rica ederim. Hoşça kalın, iyi günler!", ar: "على الرحب. مع السلامة، ونتمنّى لك يوماً سعيداً!", uk: "Будь ласка. До побачення і гарного дня!", en: "You're welcome. Goodbye and have a nice day!" } }
+  ],
+  phrases: [
+    { de: "Wie läuft die Einarbeitung?", tr: "İşe alıştırma süreci nasıl işliyor?", ar: "كيف تجري فترة التعريف بالعمل؟", uk: "Як проходить введення в роботу?", en: "How does the training period work?" },
+    { de: "Wann bekomme ich eine Rückmeldung?", tr: "Ne zaman geri dönüş alırım?", ar: "متى سأحصل على ردّ؟", uk: "Коли я отримаю відповідь?", en: "When will I get an answer?" },
+    { de: "Vielen Dank für das Gespräch.", tr: "Görüşme için çok teşekkür ederim.", ar: "شكراً جزيلاً على المقابلة.", uk: "Щиро дякую за розмову.", en: "Thank you very much for the interview." },
+    { de: "Ich freue mich, von Ihnen zu hören.", tr: "Sizden haber almayı dört gözle bekliyorum.", ar: "أتطلّع إلى سماع ردّكم.", uk: "Буду радий(-а) отримати від Вас відповідь.", en: "I look forward to hearing from you." }
+  ],
+  task: {
+    say: "Haben Sie noch Fragen?",
+    ask: {
+      de: "Fragen Sie, wann Sie eine Rückmeldung bekommen.",
+      tr: "Ne zaman geri dönüş alacağınızı sorun.",
+      ar: "اسأل متى ستحصل على ردّ.",
+      uk: "Запитайте, коли Ви отримаєте відповідь.",
+      en: "Ask when you will get an answer."
+    },
+    model: "Ja, wann bekomme ich eine Rückmeldung?",
+    keys: [["wann"], ["rückmeldung", "rueckmeldung", "ruckmeldung", "antwort", "bescheid", "nachricht"], ["bekomme", "erhalte", "kriege", "bekommen", "erhalten"]],
+    chips: ["Ja,", "wann bekomme ich", "eine Rückmeldung?"]
+  },
+  tip: {
+    de: "Bereiten Sie zwei oder drei eigene Fragen vor. Wenn Sie nach etwa zwei Wochen nichts hören, dürfen Sie freundlich anrufen oder eine E-Mail schreiben.",
+    tr: "Önceden iki üç soru hazırlayın. Yaklaşık iki hafta sonra haber alamazsanız, kibarca arayabilir veya e-posta yazabilirsiniz.",
+    ar: "حضّر سؤالين أو ثلاثة مسبقاً. إذا لم تسمع شيئاً بعد نحو أسبوعين، يمكنك أن تتصل أو تكتب بريداً إلكترونياً بلطف.",
+    uk: "Підготуйте два-три власні запитання. Якщо приблизно через два тижні відповіді немає, можна ввічливо зателефонувати або написати електронного листа.",
+    en: "Prepare two or three questions of your own. If you hear nothing after about two weeks, you may politely call or send an email."
+  }
+}
+);
+
+// Bereich: Einkaufen
+SPRACHE.push(
+{
+  id: "einkauf-1", area: "einkauf", title: "Im Supermarkt nachfragen",
+  scene: "Gang in einem Supermarkt",
+  intro: {
+    de: "Sie sind im Supermarkt und finden ein Produkt nicht. Sie fragen einen Mitarbeiter.",
+    tr: "Süpermarkettesiniz ve bir ürünü bulamıyorsunuz. Bir çalışana soruyorsunuz.",
+    ar: "أنت في السوبرماركت ولا تجد منتجاً ما. فتسأل أحد الموظفين.",
+    uk: "Ви в супермаркеті й не можете знайти товар. Ви запитуєте працівника.",
+    en: "You are in the supermarket and can't find a product. You ask a member of staff."
+  },
+  dialog: [
+    { who: "A", name: "Mitarbeiter", de: "Guten Tag! Kann ich Ihnen helfen?",
+      ex: { tr: "İyi günler! Size yardımcı olabilir miyim?", ar: "مرحباً! هل يمكنني مساعدتك؟", uk: "Добрий день! Чим можу Вам допомогти?", en: "Hello! Can I help you?" } },
+    { who: "B", name: "Sie", de: "Ja, bitte. Wo finde ich Reis?",
+      ex: { tr: "„Wo finde ich …?“ = „… nerede bulabilirim?“ Bir ürünü sormanın en kolay yolu.", ar: "„Wo finde ich …?“ = „أين أجد …؟“ أسهل طريقة للسؤال عن منتج.", uk: "„Wo finde ich …?“ = „Де я знайду …?“ Найпростіший спосіб запитати про товар.", en: "„Wo finde ich …?“ = „Where can I find …?“ The easiest way to ask for a product." } },
+    { who: "A", name: "Mitarbeiter", de: "Reis ist in Gang 4, im Regal neben den Nudeln.",
+      ex: { tr: "Pirinç 4. koridorda, makarnaların yanındaki rafta.", ar: "الأرز في الممر رقم 4، على الرف بجانب المعكرونة.", uk: "Рис у проході 4, на полиці поруч із макаронами.", en: "Rice is in aisle 4, on the shelf next to the pasta." } },
+    { who: "B", name: "Sie", de: "Danke. Und sind die Tomaten heute im Angebot?",
+      ex: { tr: "„im Angebot“ = indirimde, kampanyada. Ucuz ürünleri böyle sorarsınız.", ar: "„im Angebot“ = عليه عرض خاص أو تخفيض. هكذا تسأل عن الأسعار المخفّضة.", uk: "„im Angebot“ = за акцією, зі знижкою. Так питають про дешевші товари.", en: "„im Angebot“ = on special offer. This is how you ask about discounts." } },
+    { who: "A", name: "Mitarbeiter", de: "Ja, die Tomaten kosten diese Woche nur 1,49 € pro Kilo. Sie liegen vorne beim Obst und Gemüse.",
+      ex: { tr: "Evet, domatesler bu hafta kilosu sadece 1,49 €. Önde, meyve ve sebze bölümünde.", ar: "نعم، الطماطم هذا الأسبوع بـ 1,49 € فقط للكيلو. إنها في الأمام عند الفواكه والخضروات.", uk: "Так, цього тижня помідори коштують лише 1,49 € за кілограм. Вони спереду, у відділі овочів і фруктів.", en: "Yes, the tomatoes are only €1.49 per kilo this week. They are at the front with the fruit and vegetables." } },
+    { who: "B", name: "Sie", de: "Super, vielen Dank für Ihre Hilfe!",
+      ex: { tr: "Yardım için kibarca teşekkür edersiniz. „Super“ = harika.", ar: "تشكر الموظف بلطف على مساعدته. „Super“ = رائع.", uk: "Так ввічливо дякують за допомогу. „Super“ = чудово.", en: "A polite way to thank someone for their help. „Super“ = great." } },
+    { who: "A", name: "Mitarbeiter", de: "Gern geschehen. Einen schönen Tag noch!",
+      ex: { tr: "Rica ederim. İyi günler!", ar: "على الرحب والسعة. أتمنى لك يوماً سعيداً!", uk: "Нема за що. Гарного дня!", en: "You're welcome. Have a nice day!" } }
+  ],
+  phrases: [
+    { de: "Entschuldigung, wo finde ich …?", tr: "Affedersiniz, … nerede bulabilirim?", ar: "عفواً، أين أجد …؟", uk: "Перепрошую, де я знайду …?", en: "Excuse me, where can I find …?" },
+    { de: "In welchem Gang ist das?", tr: "Bu hangi koridorda?", ar: "في أي ممر هذا؟", uk: "У якому це проході?", en: "Which aisle is that in?" },
+    { de: "Ist das diese Woche im Angebot?", tr: "Bu, bu hafta indirimde mi?", ar: "هل عليه عرض خاص هذا الأسبوع؟", uk: "Це цього тижня за акцією?", en: "Is this on offer this week?" },
+    { de: "Das Regal ist leer. Haben Sie noch mehr davon?", tr: "Raf boş. Bundan başka var mı?", ar: "الرف فارغ. هل عندكم المزيد منه؟", uk: "Полиця порожня. У Вас ще є такий товар?", en: "The shelf is empty. Do you have any more of it?" }
+  ],
+  task: {
+    say: "Hallo! Suchen Sie etwas?",
+    ask: {
+      de: "Fragen Sie, wo Sie Mehl finden.",
+      tr: "Unu nerede bulabileceğinizi sorun.",
+      ar: "اسأل أين تجد الطحين.",
+      uk: "Запитайте, де можна знайти борошно.",
+      en: "Ask where you can find flour."
+    },
+    model: "Ja, wo finde ich Mehl, bitte?",
+    keys: [["wo"], ["finde", "gibt", "ist", "steht", "liegt"], ["mehl"]],
+    chips: ["Ja,", "wo finde ich", "Mehl,", "bitte?"]
+  },
+  tip: {
+    de: "Auf dem Preisschild am Regal steht auch der Preis pro Kilo oder Liter. So können Sie Preise leicht vergleichen.",
+    tr: "Raftaki fiyat etiketinde kilo ya da litre fiyatı da yazar. Böylece fiyatları kolayca karşılaştırabilirsiniz.",
+    ar: "على بطاقة السعر عند الرف يُكتب أيضاً السعر لكل كيلو أو لتر. هكذا يمكنك مقارنة الأسعار بسهولة.",
+    uk: "На ціннику біля полиці також указано ціну за кілограм або літр. Так легко порівнювати ціни.",
+    en: "The price label on the shelf also shows the price per kilo or litre. This makes it easy to compare prices."
+  }
+},
+{
+  id: "einkauf-2", area: "einkauf", title: "An der Fleisch- und Käsetheke",
+  scene: "Fleisch- und Käsetheke im Supermarkt",
+  intro: {
+    de: "An der Theke kaufen Sie Wurst, Fleisch und Käse frisch. Sie sagen, wie viel Sie möchten.",
+    tr: "Tezgâhta et, şarküteri ve peyniri taze alırsınız. Ne kadar istediğinizi söylersiniz.",
+    ar: "عند المنضدة تشتري اللحوم والنقانق والجبن طازجة. وتقول الكمية التي تريدها.",
+    uk: "Біля прилавка Ви купуєте свіжі ковбаси, м'ясо й сир. Ви кажете, скільки Вам потрібно.",
+    en: "At the counter you buy fresh cold cuts, meat and cheese. You say how much you want."
+  },
+  dialog: [
+    { who: "A", name: "Verkäuferin", de: "Guten Tag! Was darf es sein?",
+      ex: { tr: "İyi günler! Ne istersiniz?", ar: "مرحباً! ماذا تريد؟", uk: "Добрий день! Що бажаєте?", en: "Hello! What can I get you?" } },
+    { who: "B", name: "Sie", de: "Ich hätte gern 200 Gramm Gouda in Scheiben, bitte.",
+      ex: { tr: "„Ich hätte gern …“ = „… rica ediyorum.“ Kibar sipariş. „in Scheiben“ = dilimlenmiş.", ar: "„Ich hätte gern …“ = „أودّ أن آخذ …“ طريقة مهذّبة للطلب. „in Scheiben“ = مقطّع شرائح.", uk: "„Ich hätte gern …“ = „Я б хотів/хотіла …“ Ввічлива форма замовлення. „in Scheiben“ = скибочками.", en: "„Ich hätte gern …“ = „I'd like …“ A polite way to order. „in Scheiben“ = sliced." } },
+    { who: "A", name: "Verkäuferin", de: "Gern. Es sind jetzt 230 Gramm. Darf es etwas mehr sein?",
+      ex: { tr: "Memnuniyetle. Şu an 230 gram oldu. Biraz fazla olabilir mi?", ar: "بكل سرور. الوزن الآن 230 غراماً. هل يمكن أن يكون أكثر قليلاً؟", uk: "Із задоволенням. Зараз 230 грамів. Можна трохи більше?", en: "Sure. It's 230 grams now. Is a bit more okay?" } },
+    { who: "B", name: "Sie", de: "Ja, das ist in Ordnung.",
+      ex: { tr: "Kabul ediyorsanız böyle dersiniz. İstemezseniz: „Nein, bitte genau 200 Gramm.“", ar: "تقول هذا إذا وافقت. وإن لم توافق: „Nein, bitte genau 200 Gramm.“", uk: "Так кажуть, якщо згодні. Якщо ні: „Nein, bitte genau 200 Gramm.“", en: "Say this if you agree. If not: „Nein, bitte genau 200 Gramm.“" } },
+    { who: "A", name: "Verkäuferin", de: "Gut. Darf es sonst noch etwas sein?",
+      ex: { tr: "Tamam. Başka bir şey ister misiniz?", ar: "حسناً. هل تريد شيئاً آخر؟", uk: "Добре. Бажаєте ще щось?", en: "Good. Would you like anything else?" } },
+    { who: "B", name: "Sie", de: "Ja. Ist das Hähnchenfleisch hier halal?",
+      ex: { tr: "Helal olup olmadığını sormak normaldir. „Hähnchen“ = tavuk.", ar: "من الطبيعي أن تسأل إن كان اللحم حلالاً. „Hähnchen“ = دجاج.", uk: "Запитати про халяль – це нормально. „Hähnchen“ = курка.", en: "It's normal to ask if meat is halal. „Hähnchen“ = chicken." } },
+    { who: "A", name: "Verkäuferin", de: "Ja, das Hähnchen ist halal. 100 Gramm kosten 1,29 €.",
+      ex: { tr: "Evet, tavuk helal. 100 gramı 1,29 €.", ar: "نعم، الدجاج حلال. سعر 100 غرام هو 1,29 €.", uk: "Так, курка халяльна. 100 грамів коштують 1,29 €.", en: "Yes, the chicken is halal. 100 grams cost €1.29." } }
+  ],
+  phrases: [
+    { de: "Ich hätte gern 300 Gramm Hackfleisch vom Rind.", tr: "300 gram dana kıyma rica ediyorum.", ar: "أودّ 300 غرام من لحم البقر المفروم.", uk: "Мені, будь ласка, 300 грамів яловичого фаршу.", en: "I'd like 300 grams of minced beef." },
+    { de: "Bitte in dünnen Scheiben.", tr: "İnce dilimler halinde, lütfen.", ar: "شرائح رفيعة من فضلك.", uk: "Тонкими скибочками, будь ласка.", en: "Thinly sliced, please." },
+    { de: "Nein danke, bitte nicht mehr.", tr: "Hayır teşekkürler, daha fazla olmasın lütfen.", ar: "لا شكراً، لا أريد أكثر من ذلك.", uk: "Ні, дякую, більше не треба.", en: "No thanks, no more, please." },
+    { de: "Haben Sie auch Wurst ohne Schweinefleisch?", tr: "Domuz eti içermeyen sucuk/salam da var mı?", ar: "هل عندكم نقانق بدون لحم الخنزير؟", uk: "У Вас є ковбаса без свинини?", en: "Do you also have sausage without pork?" }
+  ],
+  task: {
+    say: "Was darf es sein?",
+    ask: {
+      de: "Bestellen Sie 150 Gramm Käse in Scheiben.",
+      tr: "150 gram dilimlenmiş peynir sipariş edin.",
+      ar: "اطلب 150 غراماً من الجبن مقطّعاً شرائح.",
+      uk: "Замовте 150 грамів сиру скибочками.",
+      en: "Order 150 grams of sliced cheese."
+    },
+    model: "Ich hätte gern 150 Gramm Käse in Scheiben, bitte.",
+    keys: [["150", "hundertfünfzig", "einhundertfünfzig"], ["gramm", "150g", "150 g"], ["käse", "kaese"], ["scheibe", "geschnitten"]],
+    chips: ["Ich hätte gern", "150 Gramm Käse", "in Scheiben,", "bitte."]
+  },
+  tip: {
+    de: "Wenn Sie genau eine Menge möchten, sagen Sie es gleich am Anfang: „Bitte nicht mehr als 200 Gramm.“ Halal-Fleisch finden Sie oft auch abgepackt im Kühlregal. Achten Sie auf das Halal-Zeichen.",
+    tr: "Tam bir miktar istiyorsanız bunu en başta söyleyin: „Bitte nicht mehr als 200 Gramm.“ Helal eti çoğu zaman soğutucu rafta paketli olarak da bulabilirsiniz. Helal işaretine dikkat edin.",
+    ar: "إذا أردت كمية محددة بالضبط، فقلها من البداية: „Bitte nicht mehr als 200 Gramm.“ كثيراً ما تجد اللحم الحلال معبّأً أيضاً في رف التبريد. انتبه إلى علامة الحلال.",
+    uk: "Якщо Вам потрібна точна кількість, скажіть це одразу: „Bitte nicht mehr als 200 Gramm.“ Халяльне м'ясо часто є й у фасованому вигляді в холодильній вітрині. Звертайте увагу на позначку «халяль».",
+    en: "If you want an exact amount, say so right at the start: „Bitte nicht mehr als 200 Gramm.“ You can often find packaged halal meat in the chilled section too. Look for the halal label."
+  }
+},
+{
+  id: "einkauf-3", area: "einkauf", title: "An der Kasse",
+  scene: "Kasse im Supermarkt",
+  intro: {
+    de: "Sie bezahlen Ihren Einkauf an der Kasse. Sie geben auch Ihren Pfandbon ab.",
+    tr: "Alışverişinizi kasada ödüyorsunuz. Depozito fişinizi de veriyorsunuz.",
+    ar: "تدفع ثمن مشترياتك عند الصندوق. وتسلّم أيضاً إيصال استرداد العبوات.",
+    uk: "Ви оплачуєте покупки на касі. Також Ви віддаєте чек за повернуту тару.",
+    en: "You pay for your shopping at the checkout. You also hand in your bottle deposit receipt."
+  },
+  dialog: [
+    { who: "A", name: "Kassierer", de: "Guten Tag! Brauchen Sie eine Tüte?",
+      ex: { tr: "İyi günler! Poşet ister misiniz?", ar: "مرحباً! هل تحتاج إلى كيس؟", uk: "Добрий день! Вам потрібен пакет?", en: "Hello! Do you need a bag?" } },
+    { who: "B", name: "Sie", de: "Ja, bitte eine Tüte.",
+      ex: { tr: "Almanya'da poşetler genellikle ücretlidir. Fiyatı fişe eklenir.", ar: "في ألمانيا تكون الأكياس عادةً بمقابل مادي، ويُضاف سعرها إلى الحساب.", uk: "У Німеччині пакети зазвичай платні. Їхню ціну додають до чека.", en: "In Germany bags usually cost money. The price is added to your bill." } },
+    { who: "A", name: "Kassierer", de: "Das macht zusammen 23,47 €. Zahlen Sie bar oder mit Karte?",
+      ex: { tr: "Toplam 23,47 €. Nakit mi, kartla mı ödüyorsunuz?", ar: "المجموع 23,47 €. هل تدفع نقداً أم بالبطاقة؟", uk: "Разом 23,47 €. Ви платите готівкою чи карткою?", en: "That's €23.47 altogether. Are you paying cash or by card?" } },
+    { who: "B", name: "Sie", de: "Mit Karte, bitte. Und hier ist noch mein Pfandbon.",
+      ex: { tr: "Şişe iade makinesinden aldığınız fişi kasada verirsiniz. Para toplamdan düşülür.", ar: "تعطي الإيصال الذي حصلت عليه من آلة إرجاع العبوات، فيُخصم المبلغ من المجموع.", uk: "Чек з автомата для тари віддають на касі. Цю суму віднімають від загальної.", en: "You hand in the receipt from the bottle return machine. The amount is taken off your total." } },
+    { who: "A", name: "Kassierer", de: "Danke. Dann sind es noch 21,22 €. Halten Sie die Karte bitte an das Gerät.",
+      ex: { tr: "Teşekkürler. O zaman 21,22 € kaldı. Lütfen kartı cihaza yaklaştırın.", ar: "شكراً. إذن يبقى 21,22 €. من فضلك قرّب البطاقة من الجهاز.", uk: "Дякую. Тоді залишається 21,22 €. Прикладіть, будь ласка, картку до термінала.", en: "Thank you. Then it's €21.22. Please hold your card against the reader." } },
+    { who: "B", name: "Sie", de: "Kann ich bitte den Bon haben?",
+      ex: { tr: "„der Bon“ = fiş. Değişim veya iade için fişi saklayın.", ar: "„der Bon“ = الإيصال. احتفظ به من أجل الاستبدال أو الإرجاع.", uk: "„der Bon“ = чек. Зберігайте його на випадок обміну чи повернення.", en: "„der Bon“ = the receipt. Keep it in case you want to exchange or return something." } },
+    { who: "A", name: "Kassierer", de: "Natürlich, hier ist Ihr Bon. Schönen Tag noch!",
+      ex: { tr: "Tabii ki, buyurun fişiniz. İyi günler!", ar: "بالطبع، تفضّل الإيصال. يوماً سعيداً!", uk: "Звісно, ось Ваш чек. Гарного дня!", en: "Of course, here's your receipt. Have a nice day!" } }
+  ],
+  phrases: [
+    { de: "Ich zahle bar.", tr: "Nakit ödüyorum.", ar: "سأدفع نقداً.", uk: "Я заплачу готівкою.", en: "I'll pay cash." },
+    { de: "Kann ich mit Karte zahlen?", tr: "Kartla ödeyebilir miyim?", ar: "هل يمكنني الدفع بالبطاقة؟", uk: "Можна заплатити карткою?", en: "Can I pay by card?" },
+    { de: "Ich brauche keine Tüte, danke.", tr: "Poşete ihtiyacım yok, teşekkürler.", ar: "لا أحتاج إلى كيس، شكراً.", uk: "Пакет не потрібен, дякую.", en: "I don't need a bag, thanks." },
+    { de: "Hier ist mein Pfandbon.", tr: "İşte depozito fişim.", ar: "هذا إيصال استرداد العبوات.", uk: "Ось мій чек за тару.", en: "Here is my deposit receipt." }
+  ],
+  task: {
+    say: "Das macht 12,80 €. Bar oder mit Karte?",
+    ask: {
+      de: "Sagen Sie: Sie zahlen bar und möchten den Bon.",
+      tr: "Söyleyin: Nakit ödüyorsunuz ve fişi istiyorsunuz.",
+      ar: "قل: ستدفع نقداً وتريد الإيصال.",
+      uk: "Скажіть: Ви платите готівкою і хочете отримати чек.",
+      en: "Say: you are paying cash and you want the receipt."
+    },
+    model: "Ich zahle bar. Kann ich bitte den Bon haben?",
+    keys: [["bar"], ["bon", "quittung", "beleg"]],
+    chips: ["Ich zahle bar.", "Kann ich bitte", "den Bon", "haben?"]
+  },
+  tip: {
+    de: "Auf Einwegflaschen und Dosen mit Pfandzeichen bezahlen Sie 0,25 € Pfand. Bringen Sie sie zum Pfandautomaten im Supermarkt. Den Bon vom Automaten geben Sie an der Kasse ab.",
+    tr: "Depozito işareti olan tek kullanımlık şişe ve kutular için 0,25 € depozito ödersiniz. Onları süpermarketteki iade makinesine götürün. Makineden çıkan fişi kasada verin.",
+    ar: "على الزجاجات ذات الاستخدام الواحد والعلب التي تحمل علامة التأمين تدفع 0,25 € تأميناً. أعدها إلى آلة استرداد العبوات في السوبرماركت، ثم سلّم الإيصال من الآلة عند الصندوق.",
+    uk: "За одноразові пляшки й бляшанки зі знаком застави Ви платите 0,25 € застави. Здавайте їх в автомат для тари в супермаркеті. Чек з автомата віддайте на касі.",
+    en: "You pay a €0.25 deposit on single-use bottles and cans with the deposit symbol. Take them to the return machine in the supermarket. Hand in the receipt from the machine at the checkout."
+  }
+},
+{
+  id: "einkauf-4", area: "einkauf", title: "Etwas umtauschen",
+  scene: "Kundenservice in einem Geschäft",
+  intro: {
+    de: "Sie haben etwas gekauft, aber es ist kaputt. Sie bringen es mit dem Kassenbon zurück.",
+    tr: "Bir şey satın aldınız ama bozuk. Onu kasa fişiyle birlikte geri götürüyorsunuz.",
+    ar: "اشتريت شيئاً لكنه معطّل. فتعيده إلى المتجر مع إيصال الشراء.",
+    uk: "Ви щось купили, але воно зламане. Ви приносите річ назад разом із касовим чеком.",
+    en: "You bought something, but it's broken. You take it back with the receipt."
+  },
+  dialog: [
+    { who: "A", name: "Mitarbeiterin", de: "Guten Tag! Wie kann ich Ihnen helfen?",
+      ex: { tr: "İyi günler! Size nasıl yardımcı olabilirim?", ar: "مرحباً! كيف يمكنني مساعدتك؟", uk: "Добрий день! Чим можу Вам допомогти?", en: "Hello! How can I help you?" } },
+    { who: "B", name: "Sie", de: "Ich habe diesen Wasserkocher letzte Woche hier gekauft. Er ist kaputt.",
+      ex: { tr: "Önce ne zaman aldığınızı, sonra sorunu söyleyin. „kaputt“ = bozuk.", ar: "قل أولاً متى اشتريته، ثم المشكلة. „kaputt“ = معطّل.", uk: "Спочатку скажіть, коли купили, потім – проблему. „kaputt“ = зламаний.", en: "First say when you bought it, then the problem. „kaputt“ = broken." } },
+    { who: "A", name: "Mitarbeiterin", de: "Das tut mir leid. Haben Sie den Kassenbon dabei?",
+      ex: { tr: "Üzgünüm. Kasa fişi yanınızda mı?", ar: "يؤسفني ذلك. هل إيصال الشراء معك؟", uk: "Мені шкода. У Вас є з собою касовий чек?", en: "I'm sorry. Do you have the receipt with you?" } },
+    { who: "B", name: "Sie", de: "Ja, hier ist der Kassenbon. Ich möchte den Wasserkocher umtauschen.",
+      ex: { tr: "„umtauschen“ = değiştirmek. Aynı üründen yenisini istersiniz.", ar: "„umtauschen“ = يستبدل. أي تريد قطعة جديدة من المنتج نفسه.", uk: "„umtauschen“ = обміняти. Тобто Ви хочете такий самий новий товар.", en: "„umtauschen“ = to exchange. You want a new one of the same product." } },
+    { who: "A", name: "Mitarbeiterin", de: "Leider haben wir dieses Modell nicht mehr. Möchten Sie Ihr Geld zurück oder einen Gutschein?",
+      ex: { tr: "Maalesef bu model artık bizde yok. Paranızı geri mi istersiniz, yoksa alışveriş kuponu mu?", ar: "للأسف لم يعد هذا الطراز متوفراً لدينا. هل تريد استرداد مالك أم قسيمة شرائية؟", uk: "На жаль, цієї моделі в нас більше немає. Ви хочете повернути гроші чи отримати ваучер на покупку?", en: "Unfortunately we don't have this model any more. Would you like your money back or a voucher?" } },
+    { who: "B", name: "Sie", de: "Ich hätte lieber das Geld zurück, bitte.",
+      ex: { tr: "„lieber“ = tercihen. İki seçenekten birini kibarca seçersiniz.", ar: "„lieber“ = أفضّل. هكذا تختار بلطف بين خيارين.", uk: "„lieber“ = радше, краще. Так ввічливо обирають один із двох варіантів.", en: "„lieber“ = rather. A polite way to choose one of two options." } },
+    { who: "A", name: "Mitarbeiterin", de: "Kein Problem. Sie bekommen 29,99 € auf Ihre Karte zurück.",
+      ex: { tr: "Sorun değil. 29,99 € kartınıza iade edilecek.", ar: "لا مشكلة. سيُعاد إليك مبلغ 29,99 € على بطاقتك.", uk: "Без проблем. Вам повернуть 29,99 € на картку.", en: "No problem. You'll get €29.99 back on your card." } }
+  ],
+  phrases: [
+    { de: "Ich möchte das umtauschen.", tr: "Bunu değiştirmek istiyorum.", ar: "أريد استبدال هذا.", uk: "Я хочу це обміняти.", en: "I'd like to exchange this." },
+    { de: "Das Gerät funktioniert nicht.", tr: "Cihaz çalışmıyor.", ar: "الجهاز لا يعمل.", uk: "Прилад не працює.", en: "The device doesn't work." },
+    { de: "Kann ich mein Geld zurückbekommen?", tr: "Paramı geri alabilir miyim?", ar: "هل يمكنني استرداد مالي؟", uk: "Чи можу я отримати свої гроші назад?", en: "Can I get my money back?" },
+    { de: "Ich nehme einen Gutschein.", tr: "Alışveriş kuponu alayım.", ar: "سآخذ قسيمة شرائية.", uk: "Я візьму ваучер на покупку.", en: "I'll take a voucher." }
+  ],
+  task: {
+    say: "Möchten Sie Ihr Geld zurück oder einen Gutschein?",
+    ask: {
+      de: "Sagen Sie: Sie möchten einen Gutschein.",
+      tr: "Söyleyin: Alışveriş kuponu istiyorsunuz.",
+      ar: "قل: تريد قسيمة شرائية.",
+      uk: "Скажіть: Ви хочете ваучер на покупку.",
+      en: "Say: you would like a voucher."
+    },
+    model: "Ich möchte bitte einen Gutschein.",
+    keys: [["gutschein"], ["möchte", "moechte", "hätte", "haette", "nehme", "gern", "lieber"]],
+    chips: ["Ich möchte", "bitte", "einen Gutschein."]
+  },
+  tip: {
+    de: "Heben Sie den Kassenbon gut auf. Ist neue Ware kaputt, haben Sie zwei Jahre lang ein Recht auf Reparatur oder neue Ware. Umtausch, nur weil Ihnen etwas nicht gefällt, ist freiwillig. Fragen Sie am besten schon beim Kauf.",
+    tr: "Kasa fişini iyi saklayın. Yeni bir ürün bozuksa, iki yıl boyunca tamir veya yeni ürün hakkınız vardır. Sadece beğenmediğiniz için değişim ise mağazanın isteğine bağlıdır. En iyisi bunu satın alırken sorun.",
+    ar: "احتفظ بإيصال الشراء جيداً. إذا كانت البضاعة الجديدة معطّلة، فلك الحق لمدة سنتين في الإصلاح أو في بضاعة جديدة. أما الاستبدال لمجرد أن الشيء لم يعجبك فهو اختياري للمتجر. الأفضل أن تسأل عن ذلك عند الشراء.",
+    uk: "Добре зберігайте касовий чек. Якщо новий товар зламаний, протягом двох років Ви маєте право на ремонт або новий товар. Обмін лише тому, що річ Вам не сподобалася, – на розсуд магазину. Краще запитайте про це ще під час купівлі.",
+    en: "Keep your receipt safe. If new goods are faulty, you have the right to a repair or a replacement for two years. Exchanging something just because you don't like it is up to the shop. It's best to ask when you buy it."
+  }
+}
+);
+
+// Bereich: Am Telefon
+SPRACHE.push(
+{
+  id: "telefon-1", area: "telefon", title: "Einen Arzttermin vereinbaren",
+  scene: "Anruf in einer Hausarztpraxis",
+  intro: {
+    de: "Sie rufen in der Arztpraxis an. Sie sagen Ihren Namen und vereinbaren einen Termin.",
+    tr: "Doktor muayenehanesini arıyorsunuz. Adınızı söyleyip bir randevu alıyorsunuz.",
+    ar: "تتصل بعيادة الطبيب. تذكر اسمك وتحدد موعداً.",
+    uk: "Ви телефонуєте до лікаря. Називаєте своє ім'я і записуєтеся на прийом.",
+    en: "You call the doctor's practice. You give your name and make an appointment."
+  },
+  dialog: [
+    { who: "A", name: "Praxis", de: "Praxis Dr. Hoffmann, guten Tag. Was kann ich für Sie tun?",
+      ex: { tr: "Dr. Hoffmann muayenehanesi, iyi günler. Sizin için ne yapabilirim?", ar: "عيادة الدكتور هوفمان، نهارك سعيد. كيف يمكنني مساعدتك؟", uk: "Практика доктора Гофмана, добрий день. Чим можу допомогти?", en: "Dr. Hoffmann's practice, hello. What can I do for you?" } },
+    { who: "B", name: "Sie", de: "Guten Tag, hier ist Kaya. Ich möchte gern einen Termin vereinbaren.",
+      ex: { tr: "Telefonda kendinizi „Hier ist …“ + adınızla tanıtırsınız. „Ich möchte gern …“ kibar bir istektir.", ar: "على الهاتف تعرّف بنفسك بقول „Hier ist …“ ثم اسمك. „Ich möchte gern …“ طلب مهذّب.", uk: "Телефоном представляються так: „Hier ist …“ + ім'я. „Ich möchte gern …“ – ввічливе прохання.", en: "On the phone you introduce yourself with „Hier ist …“ + your name. „Ich möchte gern …“ is a polite request." } },
+    { who: "A", name: "Praxis", de: "Waren Sie schon einmal bei uns?",
+      ex: { tr: "Daha önce bize geldiniz mi?", ar: "هل زرتنا من قبل؟", uk: "Ви вже були в нас раніше?", en: "Have you been here before?" } },
+    { who: "B", name: "Sie", de: "Ja, ich war schon einmal bei Ihnen. Haben Sie diese Woche noch einen Termin frei?",
+      ex: { tr: "„noch … frei“ = hâlâ boş. Böylece uygun bir randevu olup olmadığını sorarsınız.", ar: "„noch … frei“ = ما زال متاحاً. هكذا تسأل إن كان هناك موعد شاغر.", uk: "„noch … frei“ = ще вільний. Так Ви питаєте, чи є вільний час.", en: "„noch … frei“ = still free. This is how you ask if there is an open slot." } },
+    { who: "A", name: "Praxis", de: "Ich kann Ihnen Donnerstag um 14:30 Uhr anbieten. Passt Ihnen das?",
+      ex: { tr: "Size perşembe saat 14:30'u önerebilirim. Size uyar mı?", ar: "يمكنني أن أقترح عليك يوم الخميس الساعة الثانية والنصف ظهراً. هل يناسبك ذلك؟", uk: "Можу запропонувати четвер о 14:30. Вам підходить?", en: "I can offer you Thursday at 2:30 pm. Does that suit you?" } },
+    { who: "B", name: "Sie", de: "Ja, das passt. Also Donnerstag um 14:30 Uhr.",
+      ex: { tr: "Günü ve saati tekrar etmek randevuyu teyit eder ve yanlış anlamaları önler.", ar: "تكرار اليوم والساعة يؤكّد الموعد ويمنع سوء الفهم.", uk: "Повторіть день і час – так Ви підтверджуєте запис і уникаєте непорозумінь.", en: "Repeating the day and time confirms the appointment and avoids misunderstandings." } },
+    { who: "A", name: "Praxis", de: "Genau. Bringen Sie bitte Ihre Versichertenkarte mit. Auf Wiederhören!",
+      ex: { tr: "Aynen öyle. Lütfen sigorta kartınızı getirin. Hoşça kalın! („Auf Wiederhören“ telefonda söylenir.)", ar: "تماماً. أحضر بطاقة التأمين الصحي من فضلك. إلى اللقاء! („Auf Wiederhören“ تُقال على الهاتف.)", uk: "Саме так. Візьміть, будь ласка, страхову картку. До побачення! („Auf Wiederhören“ кажуть, коли розмовляють телефоном.)", en: "Exactly. Please bring your insurance card. Goodbye! („Auf Wiederhören“ is said on the phone.)" } }
+  ],
+  phrases: [
+    { de: "Hier ist … Ich möchte einen Termin vereinbaren.", tr: "Ben … Bir randevu almak istiyorum.", ar: "معك … أودّ أن أحدد موعداً.", uk: "Це … Я хочу записатися на прийом.", en: "This is … I would like to make an appointment." },
+    { de: "Haben Sie diese Woche noch einen Termin frei?", tr: "Bu hafta hâlâ boş randevunuz var mı?", ar: "هل لديكم موعد شاغر هذا الأسبوع؟", uk: "Чи є у Вас ще вільний час цього тижня?", en: "Do you still have an appointment available this week?" },
+    { de: "Geht es auch etwas später?", tr: "Biraz daha geç de olur mu?", ar: "هل يمكن في وقت متأخر قليلاً؟", uk: "А можна трохи пізніше?", en: "Would a bit later also be possible?" },
+    { de: "Ich wiederhole: Donnerstag um 14:30 Uhr.", tr: "Tekrar ediyorum: perşembe saat 14:30.", ar: "أكرّر: الخميس الساعة الثانية والنصف.", uk: "Повторюю: четвер о 14:30.", en: "Let me repeat: Thursday at 2:30 pm." }
+  ],
+  task: {
+    say: "Passt Ihnen Montag um 8 Uhr?",
+    ask: {
+      de: "Antworten Sie: Montag passt nicht. Fragen Sie nach Dienstagnachmittag.",
+      tr: "Cevap verin: Pazartesi uymuyor. Salı öğleden sonrayı sorun.",
+      ar: "أجب: الاثنين لا يناسبك. اسأل عن يوم الثلاثاء بعد الظهر.",
+      uk: "Дайте відповідь: понеділок не підходить. Запитайте про вівторок після обіду.",
+      en: "Answer: Monday doesn't work. Ask about Tuesday afternoon."
+    },
+    model: "Montag passt leider nicht. Geht auch Dienstagnachmittag?",
+    keys: [["nicht", "leider", "kein", "nein"], ["dienstag"], ["nachmittag"]],
+    chips: ["Montag passt", "leider nicht.", "Geht auch", "Dienstagnachmittag?"]
+  },
+  tip: {
+    de: "Viele Praxen haben feste Telefonzeiten. Sie stehen oft auf der Website oder auf dem Anrufbeantworter. Wenn Sie nicht kommen können, sagen Sie den Termin rechtzeitig ab, am besten 24 Stunden vorher.",
+    tr: "Birçok muayenehanenin belirli telefon saatleri vardır. Bunlar genellikle internet sitesinde veya telesekreterde belirtilir. Gelemeyecekseniz randevunuzu zamanında, en iyisi 24 saat önceden iptal edin.",
+    ar: "لكثير من العيادات أوقات محددة للاتصال الهاتفي، وغالباً تجدها على الموقع الإلكتروني أو في الرسالة الصوتية المسجّلة. إذا لم تستطع الحضور فألغِ الموعد في الوقت المناسب، ويُفضَّل قبل 24 ساعة.",
+    uk: "У багатьох практиках є певні години для дзвінків. Їх часто вказують на сайті або на автовідповідачі. Якщо не можете прийти, скасуйте запис завчасно, найкраще за 24 години.",
+    en: "Many practices have fixed phone hours. You can often find them on the website or the answering machine. If you can't come, cancel in good time, ideally 24 hours in advance."
+  }
+},
+{
+  id: "telefon-2", area: "telefon", title: "Sich bei der Arbeit krankmelden",
+  scene: "Anruf bei der Chefin am frühen Morgen",
+  intro: {
+    de: "Sie sind krank und können nicht arbeiten. Sie rufen vor Arbeitsbeginn Ihre Chefin an.",
+    tr: "Hastasınız ve çalışamıyorsunuz. İş başlamadan önce şefinizi arıyorsunuz.",
+    ar: "أنت مريض ولا تستطيع العمل. تتصل بمديرتك قبل بدء الدوام.",
+    uk: "Ви захворіли й не можете працювати. Ви телефонуєте керівниці до початку робочого дня.",
+    en: "You are ill and can't work. You call your boss before work starts."
+  },
+  dialog: [
+    { who: "A", name: "Chefin", de: "Becker, guten Morgen.",
+      ex: { tr: "Becker, günaydın. (Almanya'da telefon çoğu zaman soyadıyla açılır.)", ar: "بيكر، صباح الخير. (في ألمانيا يردّ كثيرون على الهاتف بذكر اسم العائلة.)", uk: "Беккер, доброго ранку. (У Німеччині на дзвінок часто відповідають, називаючи прізвище.)", en: "Becker, good morning. (In Germany people often answer the phone with their surname.)" } },
+    { who: "B", name: "Sie", de: "Guten Morgen, Frau Becker. Hier ist Kaya. Ich bin leider krank und kann heute nicht zur Arbeit kommen.",
+      ex: { tr: "Hemen konuya girin: kim olduğunuzu ve bugün gelemeyeceğinizi söyleyin. „leider“ = maalesef.", ar: "ادخل في الموضوع مباشرة: قل من أنت وأنك لا تستطيع الحضور اليوم. „leider“ = للأسف.", uk: "Одразу переходьте до суті: хто Ви і що сьогодні не прийдете. „leider“ = на жаль.", en: "Get straight to the point: who you are and that you can't come today. „leider“ = unfortunately." } },
+    { who: "A", name: "Chefin", de: "Oh, das tut mir leid. Gehen Sie zum Arzt?",
+      ex: { tr: "Ah, çok üzüldüm. Doktora gidecek misiniz?", ar: "أوه، يؤسفني ذلك. هل ستذهب إلى الطبيب؟", uk: "Ой, мені шкода. Ви підете до лікаря?", en: "Oh, I'm sorry to hear that. Are you going to the doctor?" } },
+    { who: "B", name: "Sie", de: "Ja, ich habe um 9 Uhr einen Termin beim Hausarzt.",
+      ex: { tr: "Hastalığınızın adını söylemek zorunda değilsiniz. Doktora gideceğinizi söylemeniz yeterli.", ar: "لست مضطراً لذكر نوع مرضك. يكفي أن تقول إنك ستذهب إلى الطبيب.", uk: "Ви не зобов'язані називати свою хворобу. Достатньо сказати, що йдете до лікаря.", en: "You don't have to say what illness you have. It's enough to say you're seeing a doctor." } },
+    { who: "A", name: "Chefin", de: "Wissen Sie schon, wie lange Sie fehlen?",
+      ex: { tr: "Ne kadar süre gelemeyeceğinizi biliyor musunuz?", ar: "هل تعرف كم ستغيب؟", uk: "Ви вже знаєте, скільки часу Вас не буде?", en: "Do you know yet how long you'll be off?" } },
+    { who: "B", name: "Sie", de: "Noch nicht. Nach dem Arzttermin rufe ich Sie wieder an.",
+      ex: { tr: "Henüz bilmiyorsanız ne zaman haber vereceğinizi söyleyin. Böylece şefiniz planlama yapabilir.", ar: "إذا كنت لا تعرف بعد، فقل متى ستخبرها. هكذا تستطيع مديرتك أن تخطّط.", uk: "Якщо ще не знаєте, скажіть, коли повідомите. Так керівниця зможе все спланувати.", en: "If you don't know yet, say when you'll get back to her. That way your boss can plan." } },
+    { who: "A", name: "Chefin", de: "Gut. Gute Besserung! Und denken Sie bitte an die Krankschreibung.",
+      ex: { tr: "Peki. Geçmiş olsun! Ve lütfen doktor raporunu unutmayın.", ar: "حسناً. أتمنى لك الشفاء العاجل! ولا تنسَ الشهادة المرضية من فضلك.", uk: "Добре. Одужуйте! І не забудьте, будь ласка, про лікарняний.", en: "All right. Get well soon! And please remember the sick note." } }
+  ],
+  phrases: [
+    { de: "Ich bin krank und kann heute nicht kommen.", tr: "Hastayım ve bugün gelemiyorum.", ar: "أنا مريض ولا أستطيع الحضور اليوم.", uk: "Я хворію і сьогодні не можу прийти.", en: "I'm ill and can't come in today." },
+    { de: "Ich bin bis Freitag krankgeschrieben.", tr: "Cuma gününe kadar raporluyum.", ar: "لديّ إجازة مرضية حتى يوم الجمعة.", uk: "У мене лікарняний до п'ятниці.", en: "I'm on sick leave until Friday." },
+    { de: "Die Krankschreibung reiche ich nach.", tr: "Doktor raporunu sonradan teslim edeceğim.", ar: "سأقدّم الشهادة المرضية لاحقاً.", uk: "Лікарняний я передам пізніше.", en: "I'll hand in the sick note later." },
+    { de: "Ich melde mich morgen wieder.", tr: "Yarın tekrar haber veririm.", ar: "سأتواصل معك مجدداً غداً.", uk: "Я завтра знову зв'яжуся з Вами.", en: "I'll get back in touch tomorrow." }
+  ],
+  task: {
+    say: "Wie lange sind Sie krankgeschrieben?",
+    ask: {
+      de: "Antworten Sie: Der Arzt hat Sie bis Freitag krankgeschrieben.",
+      tr: "Cevap verin: Doktor size cuma gününe kadar rapor verdi.",
+      ar: "أجب: الطبيب أعطاك إجازة مرضية حتى يوم الجمعة.",
+      uk: "Дайте відповідь: лікар дав Вам лікарняний до п'ятниці.",
+      en: "Answer: the doctor has signed you off sick until Friday."
+    },
+    model: "Der Arzt hat mich bis Freitag krankgeschrieben.",
+    keys: [["bis"], ["freitag"], ["krank"]],
+    chips: ["Der Arzt", "hat mich", "bis Freitag", "krankgeschrieben."]
+  },
+  tip: {
+    de: "Melden Sie sich am ersten Krankheitstag vor Arbeitsbeginn krank. Dauert die Krankheit länger als drei Tage, brauchen Sie eine Krankschreibung. Manche Arbeitgeber wollen sie schon ab dem ersten Tag. Bei gesetzlich Versicherten geht sie meist elektronisch an die Krankenkasse, und der Arbeitgeber ruft sie dort ab.",
+    tr: "Hastalığın ilk gününde işe başlamadan önce haber verin. Hastalık üç günden uzun sürerse doktor raporu gerekir. Bazı işverenler raporu ilk günden ister. Yasal sağlık sigortalılarda rapor genellikle elektronik olarak sigortaya gider ve işveren onu oradan alır.",
+    ar: "أبلغ عن مرضك في اليوم الأول قبل بدء الدوام. إذا استمر المرض أكثر من ثلاثة أيام تحتاج إلى شهادة مرضية، وبعض أصحاب العمل يطلبونها من اليوم الأول. للمؤمَّن عليهم في التأمين الصحي القانوني تُرسَل الشهادة غالباً إلكترونياً إلى شركة التأمين، ويستلمها صاحب العمل من هناك.",
+    uk: "Повідомте про хворобу в перший день до початку роботи. Якщо хвороба триває довше трьох днів, потрібен лікарняний. Деякі роботодавці вимагають його з першого дня. Якщо у Вас обов'язкове медичне страхування, лікарняний зазвичай надходить до страхової каси електронно, і роботодавець отримує його звідти.",
+    en: "Report sick on the first day before work starts. If you are ill for more than three days, you need a sick note. Some employers want one from day one. With statutory health insurance it usually goes electronically to the health insurer, and your employer gets it from there."
+  }
+},
+{
+  id: "telefon-3", area: "telefon", title: "Beim Vermieter anrufen: Etwas ist kaputt",
+  scene: "Anruf beim Vermieter von zu Hause",
+  intro: {
+    de: "In Ihrer Wohnung ist etwas kaputt. Sie rufen den Vermieter an und vereinbaren einen Termin für den Handwerker.",
+    tr: "Dairenizde bir şey bozuldu. Ev sahibini arıyor ve usta için bir randevu ayarlıyorsunuz.",
+    ar: "هناك شيء معطّل في شقتك. تتصل بالمؤجِّر وتحدد موعداً لعامل الصيانة.",
+    uk: "У Вашій квартирі щось зламалося. Ви телефонуєте орендодавцеві й домовляєтеся про візит майстра.",
+    en: "Something is broken in your flat. You call your landlord and arrange a time for the repair person."
+  },
+  dialog: [
+    { who: "A", name: "Vermieter", de: "Schneider, guten Tag.",
+      ex: { tr: "Schneider, iyi günler.", ar: "شنايدر، نهارك سعيد.", uk: "Шнайдер, добрий день.", en: "Schneider, hello." } },
+    { who: "B", name: "Sie", de: "Guten Tag, Herr Schneider. Hier ist Kaya aus der Gartenstraße 12, zweiter Stock. Die Heizung funktioniert nicht.",
+      ex: { tr: "Adresinizi ve katınızı söyleyin; böylece ev sahibi hangi daire olduğunu hemen bilir.", ar: "اذكر عنوانك والطابق، حتى يعرف المؤجِّر فوراً أيّ شقة تقصد.", uk: "Назвіть адресу й поверх – так орендодавець одразу знатиме, про яку квартиру йдеться.", en: "Give your address and floor so the landlord knows right away which flat it is." } },
+    { who: "A", name: "Vermieter", de: "Oh. Seit wann ist das so?",
+      ex: { tr: "Ah. Ne zamandan beri böyle?", ar: "أوه. منذ متى وهي هكذا؟", uk: "Ой. Відколи так?", en: "Oh. How long has it been like this?" } },
+    { who: "B", name: "Sie", de: "Seit gestern Abend. Alle Heizkörper bleiben kalt.",
+      ex: { tr: "„Seit …“ = „…den beri“. Sorunu kısa ve açık anlatın.", ar: "„Seit …“ = „منذ …“. صِف المشكلة باختصار ووضوح.", uk: "„Seit …“ = „з …“, „відтоді як …“. Опишіть проблему коротко і зрозуміло.", en: "„Seit …“ = „since …“. Describe the problem briefly and clearly." } },
+    { who: "A", name: "Vermieter", de: "Ich schicke Ihnen einen Handwerker. Sind Sie morgen Vormittag zu Hause?",
+      ex: { tr: "Size bir usta gönderiyorum. Yarın öğleden önce evde misiniz?", ar: "سأرسل إليك عامل صيانة. هل ستكون في البيت غداً قبل الظهر؟", uk: "Я надішлю до Вас майстра. Ви будете вдома завтра до обіду?", en: "I'll send someone to fix it. Will you be at home tomorrow morning?" } },
+    { who: "B", name: "Sie", de: "Vormittags arbeite ich leider. Ab 14 Uhr bin ich zu Hause.",
+      ex: { tr: "Saat uymazsa başka bir zaman önerin. „Ab 14 Uhr“ = saat 14'ten itibaren.", ar: "إذا لم يناسبك الوقت فاقترح وقتاً آخر. „Ab 14 Uhr“ = ابتداءً من الساعة الثانية ظهراً.", uk: "Якщо час не підходить, запропонуйте інший. „Ab 14 Uhr“ = з 14 години.", en: "If the time doesn't suit you, suggest another one. „Ab 14 Uhr“ = from 2 pm." } },
+    { who: "A", name: "Vermieter", de: "In Ordnung. Dann kommt der Handwerker morgen um 15 Uhr.",
+      ex: { tr: "Tamam. O zaman usta yarın saat 15'te gelir.", ar: "حسناً. إذن سيأتي عامل الصيانة غداً الساعة الثالثة عصراً.", uk: "Гаразд. Тоді майстер прийде завтра о 15:00.", en: "All right. Then the repair person will come tomorrow at 3 pm." } }
+  ],
+  phrases: [
+    { de: "Die Heizung funktioniert nicht.", tr: "Kalorifer çalışmıyor.", ar: "التدفئة لا تعمل.", uk: "Опалення не працює.", en: "The heating isn't working." },
+    { de: "Können Sie bitte einen Handwerker schicken?", tr: "Lütfen bir usta gönderebilir misiniz?", ar: "هل يمكنك أن ترسل عامل صيانة من فضلك؟", uk: "Чи можете Ви, будь ласка, надіслати майстра?", en: "Could you please send someone to fix it?" },
+    { de: "Das ist seit gestern so.", tr: "Dünden beri böyle.", ar: "هكذا الحال منذ أمس.", uk: "Так уже з учорашнього дня.", en: "It's been like this since yesterday." },
+    { de: "Wann kommt der Handwerker?", tr: "Usta ne zaman geliyor?", ar: "متى يأتي عامل الصيانة؟", uk: "Коли прийде майстер?", en: "When is the repair person coming?" }
+  ],
+  task: {
+    say: "Was ist denn kaputt?",
+    ask: {
+      de: "Sagen Sie: Das Fenster im Schlafzimmer geht nicht mehr zu.",
+      tr: "Söyleyin: Yatak odasındaki pencere artık kapanmıyor.",
+      ar: "قل: نافذة غرفة النوم لم تعد تُغلق.",
+      uk: "Скажіть: вікно в спальні більше не зачиняється.",
+      en: "Say: the bedroom window won't close any more."
+    },
+    model: "Das Fenster im Schlafzimmer geht nicht mehr zu.",
+    keys: [["fenster"], ["schlafzimmer", "schlafraum"], ["nicht", "kaputt"]],
+    chips: ["Das Fenster", "im Schlafzimmer", "geht nicht", "mehr zu."]
+  },
+  tip: {
+    de: "Melden Sie Schäden sofort beim Vermieter. Schreiben Sie danach auch eine kurze E-Mail oder einen Brief mit Datum und Fotos. So haben Sie einen Nachweis.",
+    tr: "Hasarları hemen ev sahibine bildirin. Ardından tarih ve fotoğraflarla kısa bir e-posta ya da mektup da yazın. Böylece elinizde bir kanıt olur.",
+    ar: "أبلغ المؤجِّر بالأضرار فوراً. ثم اكتب له أيضاً رسالة بريد إلكتروني قصيرة أو رسالة ورقية مع التاريخ والصور. هكذا يكون لديك إثبات.",
+    uk: "Одразу повідомляйте орендодавця про пошкодження. Потім надішліть ще короткий електронний або паперовий лист із датою та фото. Так у Вас буде доказ.",
+    en: "Report damage to your landlord right away. Then also send a short email or letter with the date and photos. That way you have proof."
+  }
+},
+{
+  id: "telefon-4", area: "telefon", title: "Nicht verstanden? Nachfragen!",
+  scene: "Anruf bei einer Behörde",
+  intro: {
+    de: "Am Telefon versteht man nicht immer alles. Sie lernen, höflich nachzufragen und eine Nummer richtig zu notieren.",
+    tr: "Telefonda her şey her zaman anlaşılmaz. Kibarca tekrar sormayı ve bir numarayı doğru not etmeyi öğreniyorsunuz.",
+    ar: "على الهاتف لا يفهم المرء كل شيء دائماً. ستتعلم كيف تستفسر بأدب وكيف تدوّن رقماً بشكل صحيح.",
+    uk: "Телефоном не завжди все зрозуміло. Ви навчитеся ввічливо перепитувати й правильно записувати номер.",
+    en: "On the phone you don't always understand everything. You learn to ask politely and to note down a number correctly."
+  },
+  dialog: [
+    { who: "A", name: "Mitarbeiter", de: "Dafür ist Frau Krüger zuständig. Ihre Nummer ist 0123 456789.",
+      ex: { tr: "Bununla Krüger Hanım ilgileniyor. Numarası 0123 456789.", ar: "السيدة كروغر هي المسؤولة عن ذلك. رقمها 0123 456789.", uk: "Цим займається пані Крюґер. Її номер – 0123 456789.", en: "Ms Krüger is responsible for that. Her number is 0123 456789." } },
+    { who: "B", name: "Sie", de: "Entschuldigung, das war zu schnell. Können Sie bitte langsamer sprechen?",
+      ex: { tr: "Anlamadıysanız sormanız tamamen normaldir. „langsamer“ = daha yavaş.", ar: "من الطبيعي تماماً أن تسأل إذا لم تفهم. „langsamer“ = أبطأ.", uk: "Перепитувати, коли не зрозуміли, – цілком нормально. „langsamer“ = повільніше.", en: "It's completely normal to ask if you didn't understand. „langsamer“ = more slowly." } },
+    { who: "A", name: "Mitarbeiter", de: "Natürlich. Null – eins – zwei – drei, vier – fünf – sechs – sieben – acht – neun.",
+      ex: { tr: "Tabii. Sıfır – bir – iki – üç, dört – beş – altı – yedi – sekiz – dokuz.", ar: "طبعاً. صفر – واحد – اثنان – ثلاثة، أربعة – خمسة – ستة – سبعة – ثمانية – تسعة.", uk: "Звісно. Нуль – один – два – три, чотири – п'ять – шість – сім – вісім – дев'ять.", en: "Of course. Zero – one – two – three, four – five – six – seven – eight – nine." } },
+    { who: "B", name: "Sie", de: "Ich wiederhole: 0123 456789. Ist das richtig?",
+      ex: { tr: "Numarayı not edin ve tekrar okuyun. Böylece hata olmadığından emin olursunuz.", ar: "دوّن الرقم ثم اقرأه مرة أخرى بصوت عالٍ. هكذا تتأكد من عدم وجود خطأ.", uk: "Запишіть номер і повторіть його вголос. Так Ви переконаєтеся, що немає помилки.", en: "Write the number down and read it back. That way you make sure there's no mistake." } },
+    { who: "A", name: "Mitarbeiter", de: "Ja, genau.",
+      ex: { tr: "Evet, aynen öyle.", ar: "نعم، بالضبط.", uk: "Так, усе правильно.", en: "Yes, exactly." } },
+    { who: "B", name: "Sie", de: "Und wie schreibt man den Namen? Können Sie ihn bitte buchstabieren?",
+      ex: { tr: "„buchstabieren“ = harf harf söylemek. İsimlerde çok işe yarar.", ar: "„buchstabieren“ = التهجئة حرفاً حرفاً. مفيدة جداً مع الأسماء.", uk: "„buchstabieren“ = називати по літерах. Дуже корисно для імен і прізвищ.", en: "„buchstabieren“ = to spell letter by letter. Very useful for names." } },
+    { who: "A", name: "Mitarbeiter", de: "Gern: K – R – Ü – G – E – R. Krüger mit Ü.",
+      ex: { tr: "Memnuniyetle: K – R – Ü – G – E – R. Ü harfiyle Krüger.", ar: "بكل سرور: K – R – Ü – G – E – R. كروغر بحرف Ü.", uk: "Охоче: K – R – Ü – G – E – R. Крюґер через Ü.", en: "Sure: K – R – Ü – G – E – R. Krüger with Ü." } }
+  ],
+  phrases: [
+    { de: "Können Sie bitte langsamer sprechen?", tr: "Lütfen daha yavaş konuşabilir misiniz?", ar: "هل يمكنك أن تتكلم ببطء أكثر من فضلك؟", uk: "Чи можете Ви говорити повільніше, будь ласка?", en: "Could you speak more slowly, please?" },
+    { de: "Können Sie das bitte wiederholen?", tr: "Bunu lütfen tekrar edebilir misiniz?", ar: "هل يمكنك أن تكرّر ذلك من فضلك؟", uk: "Чи можете Ви, будь ласка, повторити?", en: "Could you repeat that, please?" },
+    { de: "Können Sie das bitte buchstabieren?", tr: "Bunu lütfen harf harf söyler misiniz?", ar: "هل يمكنك أن تتهجّى ذلك من فضلك؟", uk: "Чи можете Ви, будь ласка, назвати це по літерах?", en: "Could you spell that, please?" },
+    { de: "Ich wiederhole: … Ist das richtig?", tr: "Tekrar ediyorum: … Doğru mu?", ar: "أكرّر: … هل هذا صحيح؟", uk: "Повторюю: … Правильно?", en: "Let me repeat: … Is that right?" }
+  ],
+  task: {
+    say: "Ihre Kundennummer ist 7 3 9 2 0 5 1.",
+    ask: {
+      de: "Sie haben die Nummer nicht verstanden. Bitten Sie höflich um Wiederholung.",
+      tr: "Numarayı anlamadınız. Kibarca tekrar etmesini rica edin.",
+      ar: "لم تفهم الرقم. اطلب بأدب أن يُكرَّر.",
+      uk: "Ви не зрозуміли номер. Ввічливо попросіть повторити.",
+      en: "You didn't understand the number. Politely ask for it to be repeated."
+    },
+    model: "Entschuldigung, können Sie das bitte wiederholen?",
+    keys: [["können", "konnen", "könnten", "würden"], ["bitte"], ["wiederhol", "noch einmal", "noch mal", "nochmal"]],
+    chips: ["Entschuldigung,", "können Sie", "das bitte", "wiederholen?"]
+  },
+  tip: {
+    de: "Halten Sie beim Telefonieren Stift und Papier bereit. Lesen Sie Nummern und Namen zur Kontrolle noch einmal vor. Nachfragen ist in Deutschland normal und höflich.",
+    tr: "Telefonda konuşurken kalem ve kâğıdı hazır tutun. Numaraları ve isimleri kontrol için bir kez daha okuyun. Almanya'da tekrar sormak normal ve kibar bir davranıştır.",
+    ar: "جهّز قلماً وورقة عندما تتكلم على الهاتف. اقرأ الأرقام والأسماء مرة أخرى للتأكد. الاستفسار في ألمانيا أمر طبيعي ومهذّب.",
+    uk: "Під час розмови телефоном тримайте напоготові ручку й папір. Для перевірки ще раз прочитайте вголос номери та імена. Перепитувати в Німеччині – нормально й увічливо.",
+    en: "Keep a pen and paper ready when you're on the phone. Read numbers and names back to check them. Asking again is normal and polite in Germany."
+  }
+}
+);
+
+</script>
+<script>
+{
+const AREAS=[
+ {id:"arzt",name:"Beim Arzt",desc:"Anmelden, Schmerzen beschreiben, Rezept und Apotheke.",ac:"#ff6b7f",ico:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-3"/><circle cx="21" cy="11" r="2"/>'},
+ {id:"eltern",name:"Elterngespräch",desc:"Mit Lehrkraft und Kita sprechen, Termine, Noten, Fragen.",ac:"#ffc04d",ico:'<circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 21v-3a5 5 0 0 1 10 0v3"/><path d="M13.5 21v-2a3.5 3.5 0 0 1 7 0v2"/>'},
+ {id:"amt",name:"Auf dem Amt",desc:"Wartenummer, Wohnung anmelden, Formulare, Unterlagen.",ac:"#5aa9ff",ico:'<path d="M3 10 12 4l9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 21h18"/>'},
+ {id:"job",name:"Vorstellungsgespräch",desc:"Sich vorstellen, Stärken nennen, Lohn und Arbeitszeit.",ac:"#a68bff",ico:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'},
+ {id:"einkauf",name:"Einkaufen",desc:"Nachfragen, an der Theke, an der Kasse, umtauschen.",ac:"#3ddc97",ico:'<path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'},
+ {id:"telefon",name:"Am Telefon",desc:"Termine, krankmelden, Vermieter anrufen, nachfragen.",ac:"#36d6e7",ico:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>'}
+];
+const LANGS=[["tr","Türkçe"],["ar","العربية"],["uk","Українська"],["en","English"]];
+const FB={
+ all:{de:"Sehr gut! So versteht man Sie sofort.",tr:"Çok iyi! Böyle hemen anlaşılırsınız.",ar:"ممتاز! هكذا يفهمك الجميع فوراً.",uk:"Дуже добре! Так Вас одразу зрозуміють.",en:"Very good! People will understand you right away."},
+ part:{de:"Gut gemacht! Fast fertig.",tr:"Aferin! Neredeyse tamam.",ar:"أحسنت! اقتربت من الإجابة.",uk:"Гарно! Майже готово.",en:"Well done! Almost there."},
+ none:{de:"Kein Problem! Nehmen Sie die Bausteine zu Hilfe.",tr:"Sorun değil! Yardım için kelime bloklarını kullanın.",ar:"لا بأس! استعن بالكلمات الجاهزة.",uk:"Нічого страшного! Скористайтеся підказками-блоками.",en:"No problem! Use the building blocks to help you."}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const area=id=>AREAS.find(a=>a.id===id);
+const byArea=id=>SPRACHE.filter(l=>l.area===id);
+function load(k,d){try{const v=localStorage.getItem("st_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem("st_"+k,JSON.stringify(v))}catch(e){}}
+const S={lang:load("lang","tr"),seen:load("seen",{}),best:load("best",0),theme:load("theme","dark")};
+const T=o=>{const l=S.lang,t=o&&o[l];return t?'<span class="x" lang="'+l+'"'+(l==="ar"?' dir="rtl"':'')+'>'+esc(t)+'</span>':''};
+const TT=o=>{const l=S.lang;return '<span lang="'+l+'"'+(l==="ar"?' dir="rtl"':'')+'>'+esc(o[l]||"")+'</span>'};
+function markSeen(id){if(!S.seen[id]){S.seen[id]=1;save("seen",S.seen);side()}}
+/* Farbmodus */
+function applyTheme(){const r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===S.theme))}
+$("#theme").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;save("theme",S.theme);applyTheme()};
+applyTheme();
+/* Aussprache (Browser-Stimme, optional) */
+const canSay="speechSynthesis" in window;
+function speak(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,""));u.lang="de-DE";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=t=>canSay?'<button class="say" data-say="'+esc(t)+'" title="Anhören">🔈 Anhören</button>':'';
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.preventDefault();speak(b.dataset.say)}});
+function langSeg(){return '<div class="seg" id="langseg">'+LANGS.map(([k,n])=>'<button data-l="'+k+'" class="'+(S.lang===k?"on":"")+'">'+n+'</button>').join("")+'</div>'}
+document.addEventListener("click",e=>{const b=e.target.closest("#langseg button");if(!b)return;S.lang=b.dataset.l;save("lang",S.lang);render()});
+/* Seitenleiste */
+function side(){const q=($("#search").value||"").toLowerCase().trim();const cur=location.hash.slice(1);
+ $("#side").innerHTML=AREAS.map(a=>{const ls=byArea(a.id).filter(l=>!q||(l.title+" "+l.phrases.map(p=>p.de).join(" ")+" "+l.dialog.map(d=>d.de).join(" ")).toLowerCase().includes(q));if(!ls.length)return"";
+ return '<div class="grp"><h3 style="color:'+a.ac+'">'+svg(a.ico).replace("<svg",'<svg width="16" height="16"')+esc(a.name)+'</h3>'+ls.map(l=>'<a href="#'+l.id+'" class="'+(cur===l.id?"on":"")+'">'+esc(l.title)+(S.seen[l.id]?'<span class="ok">✓</span>':'')+'</a>').join("")+'</div>'}).join("")||'<p class="x">Nichts gefunden.</p>'}
+$("#search").oninput=side;
+/* Ansichten */
+let player=null;
+function render(){if(player){player.stop();player=null}if(canSay)try{speechSynthesis.cancel()}catch(e){}
+ const h=location.hash.slice(1);const v=$("#view");
+ if(h==="quiz")quiz(v);else if(area(h))areaView(v,area(h));else{const l=SPRACHE.find(x=>x.id===h);if(l)lesson(v,l);else home(v)}
+ side();window.scrollTo(0,0)}
+function home(v){const tot=SPRACHE.length,done=SPRACHE.filter(l=>S.seen[l.id]).length;
+ v.innerHTML='<section class="hero"><h1>Deutsch für<br>echte Momente</h1><p>Keine Vokabellisten. Sie üben Gespräche, die Sie wirklich brauchen: beim Arzt, in der Schule, auf dem Amt, im Vorstellungsgespräch, beim Einkaufen und am Telefon.</p>'+
+ '<div class="langbox"><span>Erklärungen auf:</span>'+langSeg()+'</div>'+
+ '<div style="margin-top:14px;display:flex;align-items:center;gap:12px"><div class="bar" style="flex:1"><i style="width:'+(tot?done/tot*100:0)+'%"></i></div><span class="mono" style="font-size:13px;color:var(--mute)">'+done+'/'+tot+' Lektionen</span></div></section>'+
+ '<div class="bento">'+AREAS.map(a=>{const ls=byArea(a.id),d=ls.filter(l=>S.seen[l.id]).length;return '<a class="tile" href="#'+a.id+'" style="--ac:'+a.ac+'"><span class="ico">'+svg(a.ico)+'</span><h2>'+esc(a.name)+'</h2><p>'+esc(a.desc)+'</p><div class="cnt"><span>'+d+'/'+ls.length+'</span><span>'+(d===ls.length&&ls.length?"fertig ✓":"weiter →")+'</span></div><div class="bar"><i style="width:'+(ls.length?d/ls.length*100:0)+'%"></i></div></a>'}).join("")+
+ '<a class="tile quiz" href="#quiz" style="--ac:#ffc04d"><span class="ico">'+svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/>')+'</span><div><h2>Quiz</h2><p>10 Fragen aus allen Situationen'+(S.best?' · Bestwert '+S.best+'/10':'')+'</p></div><span class="go">Start →</span></a></div>'}
+function areaView(v,a){const ls=byArea(a.id);
+ v.innerHTML='<a class="back" href="#">← Startseite</a><div class="areahead" style="--ac:'+a.ac+'"><span class="ico">'+svg(a.ico)+'</span><div><h1>'+esc(a.name)+'</h1><p>'+esc(a.desc)+'</p></div></div>'+
+ '<div class="cards" style="--ac:'+a.ac+'">'+ls.map((l,i)=>'<a class="card" href="#'+l.id+'" style="box-shadow:inset 4px 0 0 var(--ac)"><span class="k">LEKTION '+(i+1)+'</span>'+(S.seen[l.id]?'<span class="ok">✓</span>':'')+'<h3>'+esc(l.title)+'</h3><p>'+esc(l.scene)+' · '+l.dialog.length+' Schritte</p>'+'<p style="margin-top:6px">'+T(l.intro)+'</p></a>').join("")+'</div>'}
+function lesson(v,l){const a=area(l.area),ls=byArea(l.area),i=ls.indexOf(l),all=SPRACHE,gi=all.indexOf(l),prev=all[gi-1],next=all[gi+1],n=l.dialog.length;
+ v.innerHTML='<a class="back" href="#'+a.id+'">← '+esc(a.name)+'</a><div class="ltitle" style="--ac:'+a.ac+'"><span class="k">LEKTION '+(i+1)+' · '+esc(a.name.toUpperCase())+'</span><h1>'+esc(l.title)+'</h1></div>'+
+ '<div class="stage" style="--ac:'+a.ac+'"><div class="scene"><span class="ico">'+svg(a.ico)+'</span><b>'+esc(l.scene)+'</b><small id="tm">0:00</small></div><div class="chat" id="chat" aria-live="polite"></div>'+
+ '<div class="cap" id="cap"></div><div class="ctrl"><button class="btn play" id="pp" title="Abspielen">▶</button><button class="btn" id="rs" title="Neustart">↺</button><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Spulen"><div class="seg" id="sp"><button data-s=".5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button></div></div><div class="steps" id="stp">'+l.dialog.map((d,k)=>'<button data-k="'+k+'">'+(k+1)+'</button>').join("")+'</div></div>'+
+ '<div class="boxes"><div class="box" style="--c:var(--blue)"><h3>Worum geht’s?</h3><p>'+esc(l.intro.de)+'</p><p>'+T(l.intro)+'</p></div>'+
+ '<div class="box" style="--c:var(--green)"><h3>So geht’s: typische Sätze</h3>'+l.phrases.map(p=>'<div class="ph"><div><b>'+esc(p.de)+'</b>'+T(p)+'</div>'+sayBtn(p.de)+'</div>').join("")+'</div>'+
+ '<div class="box wide task" style="--c:var(--gold)"><h3>Ihre Übung: Antworten Sie!</h3><div class="q"><span class="mono" style="font-size:12px;color:var(--mute)">'+esc(l.dialog.find(d=>d.who==="A").name)+'</span><br>'+esc(l.task.say)+'</div><p><b>'+esc(l.task.ask.de)+'</b></p><p>'+T(l.task.ask)+'</p>'+
+ '<textarea id="ans" placeholder="Schreiben Sie Ihre Antwort auf Deutsch …"></textarea><div class="chips" id="chips">'+l.task.chips.map(c=>'<button>'+esc(c)+'</button>').join("")+'</div><div class="row"><button class="pbtn" id="chk">Antwort prüfen</button><button class="gbtn" id="mdl">Musterantwort zeigen</button><button class="gbtn" id="clr">Löschen</button></div><div id="fb"></div></div>'+
+ '<div class="box wide" style="--c:var(--red)"><h3>Tipp für den Alltag</h3><p>'+esc(l.tip.de)+'</p><p>'+T(l.tip)+'</p></div></div>'+
+ '<div class="nav">'+(prev?'<a href="#'+prev.id+'"><small>← zurück</small>'+esc(prev.title)+'</a>':'<span></span>')+(next?'<a class="r" href="#'+next.id+'"><small>weiter →</small>'+esc(next.title)+'</a>':'<a class="r" href="#quiz"><small>weiter →</small>Zum Quiz</a>')+'</div>';
+ player=makePlayer(l,a);
+ const ans=$("#ans");
+ $("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;ans.value=(ans.value.trim()+" "+b.textContent).trim();ans.focus()};
+ $("#clr").onclick=()=>{ans.value="";$("#fb").innerHTML=""};
+ $("#mdl").onclick=()=>{$("#fb").innerHTML='<div class="fb" style="--fc:var(--blue)"><b>Musterantwort</b><p style="margin:6px 0 0">„'+esc(l.task.model)+'“ '+sayBtn(l.task.model)+'</p></div>'};
+ $("#chk").onclick=()=>{const t=ans.value.toLowerCase().replace(/[.,!?;:„“"]/g," ");const miss=l.task.keys.filter(g=>!g.some(k=>t.includes(k)));const hit=l.task.keys.length-miss.length;
+  const polite=/\b(bitte|danke|guten|hallo|entschuldigung|gern)/.test(t);let html;
+  if(!t.trim()||hit===0)html='<div class="fb" style="--fc:var(--gold)"><b>'+esc(FB.none.de)+'</b><p style="margin:4px 0">'+T(FB.none)+'</p><p style="margin:0">Tippen Sie auf die Bausteine oben. Sie bilden zusammen eine gute Antwort.</p></div>';
+  else if(miss.length){const chips=[...new Set(miss.map(g=>l.task.chips.find(c=>g.some(k=>c.toLowerCase().includes(k)))||g[0]))];html='<div class="fb" style="--fc:var(--blue)"><b>'+esc(FB.part.de)+'</b><p style="margin:4px 0">'+T(FB.part)+'</p><p style="margin:0">Es fehlt noch: '+chips.map(c=>'„'+esc(c)+'“').join(" und ")+'</p></div>'}
+  else{html='<div class="fb" style="--fc:var(--green)"><b>'+esc(FB.all.de)+(polite?' Und sehr höflich!':'')+'</b><p style="margin:4px 0">'+T(FB.all)+'</p><p style="margin:0">So kann man es auch sagen: „'+esc(l.task.model)+'“ '+sayBtn(l.task.model)+'</p></div>';markSeen(l.id)}
+  $("#fb").innerHTML=html};
+}
+/* Lektions-Video: Dialog baut sich Schritt für Schritt auf */
+function makePlayer(l,a){const D=l.dialog,dur=D.map(d=>2600+d.de.length*55),starts=[];let acc=0;dur.forEach(x=>{starts.push(acc);acc+=x});const total=acc;
+ let t=0,speed=1,playing=false,last=0,raf=0,shown=-1,lastStep=-1;
+ const chat=$("#chat"),cap=$("#cap"),pp=$("#pp"),sk=$("#sk"),tm=$("#tm");
+ const stepAt=x=>{let k=0;for(let i=0;i<D.length;i++)if(x>=starts[i])k=i;return k};
+ const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+ function draw(){const k=stepAt(t),into=t-starts[k],typing=into<700&&playing;
+  if(k!==shown||typing!==chat._typing){chat._typing=typing;shown=k;
+   let h="";for(let i=0;i<k;i++)h+=bubble(D[i],"old");
+   h+=typing?'<div class="msg typing '+D[k].who+'"><span class="who">'+esc(D[k].name)+'</span><div class="bub"><i></i><i></i><i></i></div></div>':bubble(D[k],"cur");
+   chat.innerHTML=h;chat.scrollTop=chat.scrollHeight}
+  if(k!==lastStep){lastStep=k;const d=D[k];cap.innerHTML='<div class="st">SCHRITT '+(k+1)+' / '+D.length+' · '+esc(d.name)+sayBtn(d.de)+'</div><div class="de">'+esc(d.de)+'</div><div class="tr">'+TT(d.ex)+'</div>';
+   document.querySelectorAll("#stp button").forEach((b,i)=>{b.classList.toggle("on",i===k);b.classList.toggle("done",i<k)});if(k===D.length-1)markSeen(l.id)}
+  sk.value=Math.round(t/total*1000);tm.textContent=fmt(t)+" / "+fmt(total)}
+ function bubble(d,c){return '<div class="msg '+d.who+' '+c+'"><span class="who">'+esc(d.name)+'</span><div class="bub">'+esc(d.de)+'</div></div>'}
+ function loop(now){if(!playing)return;t+=(now-last)*speed;last=now;if(t>=total){t=total-1;setPlay(false)}draw();raf=requestAnimationFrame(loop)}
+ function setPlay(p){playing=p;pp.textContent=p?"❚❚":"▶";pp.title=p?"Pause":"Abspielen";if(p){if(t>=total-1)t=0;last=performance.now();raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf)}chat._typing=null;draw()}
+ pp.onclick=()=>setPlay(!playing);
+ $("#rs").onclick=()=>{t=0;shown=-1;lastStep=-1;setPlay(true)};
+ sk.oninput=()=>{t=Math.min(total-1,sk.value/1000*total);draw()};
+ $("#sp").onclick=e=>{const b=e.target.closest("button");if(!b)return;speed=+b.dataset.s;document.querySelectorAll("#sp button").forEach(x=>x.classList.toggle("on",x===b))};
+ $("#stp").onclick=e=>{const b=e.target.closest("button");if(!b)return;t=starts[+b.dataset.k]+(playing?0:701);chat._typing=null;shown=-1;draw()};
+ t=starts[0]+701;draw();t=0;
+ return{stop(){playing=false;cancelAnimationFrame(raf)}}}
+/* Quiz */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeQ(){const qs=[];const ls=shuffle(SPRACHE);let i=0;
+ while(qs.length<10&&ls.length){const l=ls[i++%ls.length],type=qs.length%3;
+  if(type===0){const idx=l.dialog.findIndex((d,k)=>d.who==="A"&&l.dialog[k+1]&&l.dialog[k+1].who==="B");if(idx<0)continue;const right=l.dialog[idx+1].de;
+   const wrong=shuffle(SPRACHE.filter(x=>x.area!==l.area).flatMap(x=>x.dialog.filter(d=>d.who==="B").map(d=>d.de))).slice(0,2);
+   qs.push({l,kind:"Was passt?",pic:l.dialog[idx],q:"Was antworten Sie?",opts:shuffle([right,...wrong]),right})}
+  else if(type===1){const p=l.phrases[Math.floor(Math.random()*l.phrases.length)];const wrong=shuffle(SPRACHE.filter(x=>x!==l).flatMap(x=>x.phrases)).slice(0,3);
+   qs.push({l,kind:"Was bedeutet das?",q:"„"+p.de+"“",opts:shuffle([p,...wrong]).map(o=>o[S.lang]),right:p[S.lang],tr:1})}
+  else{const p=l.phrases[Math.floor(Math.random()*l.phrases.length)];
+   qs.push({l,kind:"Wo hören Sie das?",q:"„"+p.de+"“",opts:shuffle(AREAS.map(a=>a.name)),right:area(l.area).name})}
+  if(i>60)break}
+ return qs}
+function quiz(v){const qs=makeQ();let n=0,score=0;const wrong=[];
+ function show(){if(n>=qs.length)return end();const q=qs[n],a=area(q.l.area);
+  v.innerHTML='<a class="back" href="#">← Startseite</a><div class="qcard" style="--ac:'+a.ac+'"><div class="qtop"><span>FRAGE '+(n+1)+' / '+qs.length+'</span><span>'+score+' richtig</span></div><div class="bar" style="--ac:var(--gold)"><i style="width:'+(n/qs.length*100)+'%"></i></div>'+
+  '<p class="mono" style="margin:14px 0 0;font-size:13px;color:'+a.ac+'">'+esc(q.kind.toUpperCase())+'</p>'+
+  (q.pic?'<div class="msg A" style="margin-top:10px;max-width:100%"><span class="who">'+esc(q.pic.name)+' · '+esc(a.name)+'</span><div class="bub">'+esc(q.pic.de)+'</div></div>':'')+
+  '<h2>'+esc(q.q)+'</h2><div class="opts" id="opts">'+q.opts.map(o=>'<button'+(q.tr&&S.lang==="ar"?' dir="rtl"':'')+'>'+esc(o)+'</button>').join("")+'</div><div id="qfb"></div></div>';
+  $("#opts").onclick=e=>{const b=e.target.closest("button");if(!b||$("#opts").dataset.done)return;$("#opts").dataset.done=1;const ok=b.textContent===q.right;if(ok)score++;else wrong.push(q.l);
+   [...$("#opts").children].forEach(x=>{if(x.textContent===q.right)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+   $("#qfb").innerHTML='<div class="fb" style="--fc:'+(ok?"var(--green)":"var(--red)")+'"><b>'+(ok?"Richtig!":"Leider falsch.")+'</b><p style="margin:4px 0 0">Richtig ist: „'+esc(q.right)+'“. Das kommt aus der Lektion „'+esc(q.l.title)+'“.</p></div><div class="row" style="margin-top:12px"><button class="pbtn" id="nx">'+(n+1<qs.length?"Nächste Frage →":"Ergebnis ansehen")+'</button><a class="gbtn" href="#'+q.l.id+'" style="text-decoration:none;color:var(--ink)">Zur Lektion</a></div>';
+   $("#nx").onclick=()=>{n++;show()}}}
+ function end(){if(score>S.best){S.best=score;save("best",score)}const rep=[...new Set(wrong)];
+  v.innerHTML='<a class="back" href="#">← Startseite</a><div class="qcard"><p class="mono" style="color:var(--mute);font-size:13px;margin:0">ERGEBNIS</p><div class="big">'+score+'/10</div><p>'+(score>=8?"Super! Sie sind gut vorbereitet.":score>=5?"Gut! Mit etwas Übung klappt alles.":"Weiter üben lohnt sich. Schauen Sie die Lektionen unten noch einmal an.")+'</p><p class="x">Bestwert: '+S.best+'/10</p>'+
+  (rep.length?'<h3 style="font-size:15px;margin:16px 0 8px">Diese Lektionen wiederholen:</h3><div class="cards">'+rep.map(l=>'<a class="card" href="#'+l.id+'" style="--ac:'+area(l.area).ac+';box-shadow:inset 4px 0 0 var(--ac)"><span class="k">'+esc(area(l.area).name.toUpperCase())+'</span><h3>'+esc(l.title)+'</h3></a>').join("")+'</div>':'')+
+  '<div class="row" style="margin-top:16px"><button class="pbtn" id="again">Noch einmal</button><a class="gbtn" href="#" style="text-decoration:none;color:var(--ink)">Startseite</a></div></div>';
+  $("#again").onclick=()=>quiz(v)}
+ show()}
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+<!--PWA-->
+<script>if("serviceWorker" in navigator&&/kompassapps\.de$/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+<!--/PWA-->
+</body>
+</html>
